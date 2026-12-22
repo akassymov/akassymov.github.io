@@ -34,6 +34,7 @@ a{color:var(--accent)}
 .topic{margin:0 0 36px}
 h3{font-size:20px;line-height:1.3;margin:0 0 8px}
 math[display=block]{margin:14px 0;padding:12px;background:var(--panel);font-size:19px;color:var(--head);overflow-x:auto}
+.use{border-left:3px solid var(--accent);padding-left:12px}
 .papers{color:var(--muted);font-size:16px}
 .demo{margin:20px 0 0;padding:16px;border:1px solid var(--line);border-radius:6px}
 .demo canvas{display:block;width:100%;height:260px;margin:12px 0}
@@ -104,6 +105,7 @@ figcaption{font-size:15px;color:var(--muted)}
 <h3>Functional inequalities on Lie groups</h3>
 <p>Hardy and Sobolev inequalities control the size of a function by the size of its derivatives; Stein–Weiss inequalities do the same job for fractional integrals. I study them on homogeneous Lie groups and metric measure spaces, where the geometry is no longer Euclidean. The classical Hardy inequality, for 1 &lt; <i>p</i> &lt; <i>n</i>, reads:</p>
 <math display="block"><mrow><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><mfrac><msup><mrow><mo>|</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><msup><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mi>p</mi></msup></mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mo>≤</mo><msup><mrow><mo>(</mo><mfrac><mi>p</mi><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mo>)</mo></mrow><mi>p</mi></msup><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><msup><mrow><mo>|</mo><mo>∇</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><mrow><mi>d</mi><mi>x</mi></mrow></mrow></math>
+<p class="use"><b>Where it can be used:</b> Lie groups describe rotations tracked by wearable sensors, the directions of retinal vessels and brain fibres, and models of the visual cortex.</p>
 <p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-7">[7]</a>, <a href="#pub-13">[13]</a>, <a href="#pub-14">[14]</a>, <a href="#pub-16">[16]</a></p>
 <figure class="demo" data-demo="hardy">
 <div class="ctrl"><label for="hardy-range">Distance from critical, ε</label><input type="range" id="hardy-range" min="0.03" max="0.93" step="0.01" value="0.93"><button type="button" class="play">Play</button></div>
@@ -117,6 +119,7 @@ figcaption{font-size:15px;color:var(--muted)}
 <p>In a nonlinear heat equation, diffusion spreads the solution out while the source term makes it grow. The Fujita exponent <math><msub><mi>p</mi><mi>F</mi></msub></math> decides which one wins:</p>
 <math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><mi>Δ</mi><mi>u</mi><mo>=</mo><msup><mi>u</mi><mi>p</mi></msup><mo>,</mo><mspace width="1.5em"/><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mi>n</mi></mfrac></mrow></math>
 <p>For 1 &lt; <i>p</i> ≤ <math><msub><mi>p</mi><mi>F</mi></msub></math> every positive solution becomes infinite in finite time. Above <math><msub><mi>p</mi><mi>F</mi></msub></math>, small initial data give solutions that exist forever. I study this threshold beyond the Euclidean case, for example for Hörmander vector fields and the Dunkl heat equation.</p>
+<p class="use"><b>Where it can be used:</b> models of tumour growth and epidemics, where a threshold separates controlled growth from explosion.</p>
 <p class="papers">Papers: <a href="#pub-2">[2]</a>, <a href="#pub-4">[4]</a>, <a href="#pub-18">[18]</a>, <a href="#pub-27">[27]</a>, <a href="#pub-31">[31]</a></p>
 <figure class="demo" data-demo="heat">
 <div class="ctrl"><span>Source term:</span><button type="button" data-p="2" aria-pressed="true"><i>u</i><sup>2</sup></button><button type="button" data-p="4" aria-pressed="false"><i>u</i><sup>4</sup></button><button type="button" class="play">Play</button></div>
@@ -128,6 +131,7 @@ figcaption{font-size:15px;color:var(--muted)}
 <article class="topic">
 <h3>Entropy and logarithmic inequalities</h3>
 <p>Logarithmic Sobolev, Hardy–Rellich and Shannon inequalities bound the entropy of a function. They are connected with the uncertainty principle: a signal cannot be sharply localised in time and in frequency at once.</p>
+<p class="use"><b>Where it can be used:</b> analysis of brain and heart signals (EEG, ECG), where entropy measures serve as features.</p>
 <p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-8">[8]</a>, <a href="#pub-11">[11]</a></p>
 <figure class="demo" data-demo="shannon">
 <div class="ctrl"><span>Signal:</span><button type="button" data-shape="one" aria-pressed="true">One pulse</button><button type="button" data-shape="two" aria-pressed="false">Two pulses</button><label for="shannon-range">Width</label><input type="range" id="shannon-range" min="0.3" max="1.4" step="0.01" value="0.3"><button type="button" class="play">Play</button></div>
@@ -140,6 +144,7 @@ figcaption{font-size:15px;color:var(--muted)}
 <h3>Fractional differential equations</h3>
 <p>Fractional derivatives describe processes with memory and anomalous diffusion. One of my tools here is the Lyapunov-type inequality, which gives a necessary condition for a boundary value problem to have a nontrivial solution. In the classical case, if <i>u</i>″ + <i>q</i><i>u</i> = 0 has a nontrivial solution with <i>u</i>(<i>a</i>) = <i>u</i>(<i>b</i>) = 0, then</p>
 <math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><mrow><mi>d</mi><mi>x</mi></mrow><mo>&gt;</mo><mfrac><mn>4</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>
+<p class="use"><b>Where it can be used:</b> drug release from polymers, viscoelastic arteries, diffusion MRI and the electrical response of tissue.</p>
 <p class="papers">Papers: <a href="#pub-6">[6]</a>, <a href="#pub-12">[12]</a>, <a href="#pub-17">[17]</a>, <a href="#pub-21">[21]</a>, <a href="#pub-23">[23]</a></p>
 <figure class="demo" data-demo="memory">
 <div class="ctrl"><label for="memory-range">Memory order α</label><input type="range" id="memory-range" min="0.2" max="1" step="0.01" value="0.5"><button type="button" class="play">Play</button></div>
@@ -149,8 +154,23 @@ figcaption{font-size:15px;color:var(--muted)}
 </figure>
 </article>
 <article class="topic">
+<h3>Spectral geometry</h3>
+<p>A drum has its own set of frequencies, given by the eigenvalues of the Laplacian, and they depend on its shape. The Rayleigh–Faber–Krahn inequality says that among all shapes Ω of the same area, the disc <i>B</i> has the lowest first eigenvalue:</p>
+<math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>)</mo><mo>≥</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>(</mo><mi>B</mi><mo>)</mo></mrow></math>
+<p>I study inequalities of this kind for heat operators, heat potentials, Riesz potentials and fractional elliptic problems.</p>
+<p class="use"><b>Where it can be used:</b> eigenvalues act as a fingerprint of an organ’s shape (“Shape-DNA”), for example to detect changes of the hippocampus in Alzheimer’s disease.</p>
+<p class="papers">Papers: <a href="#pub-12">[12]</a>, <a href="#pub-30">[30]</a>, <a href="#pub-34">[34]</a>, <a href="#pub-35">[35]</a>, <a href="#pub-36">[36]</a>, <a href="#pub-37">[37]</a></p>
+<figure class="demo" data-demo="drum">
+<div class="ctrl"><label for="drum-range">Stretch</label><input type="range" id="drum-range" min="1" max="3" step="0.01" value="3"><button type="button" class="play">Play</button></div>
+<canvas id="drum-canvas" role="img" aria-label="Lowest vibration of a rectangular drum next to a round drum of the same area"></canvas>
+<p id="drum-text" class="result"></p>
+<figcaption>Lowest vibration of a rectangle and of a disc with the same area 1, each moving at its own frequency (red up, blue down). The rectangle comes closest as a square, but its first eigenvalue stays above that of the disc.</figcaption>
+</figure>
+</article>
+<article class="topic">
 <h3>Optimization theory for neural networks</h3>
 <p>I am interested in when and how fast training algorithms converge. Functional inequalities enter naturally: for example, a logarithmic Sobolev inequality gives exponential convergence of Langevin dynamics, a continuous model of noisy gradient descent.</p>
+<p class="use"><b>Where it can be used:</b> AI-assisted diagnostics, for example small, fast networks that screen for Parkinson’s disease from handwriting.</p>
 <figure class="demo" data-demo="net">
 <div class="ctrl"><span>Learning rate:</span><button type="button" data-rate="0.1" aria-pressed="true">0.1</button><button type="button" data-rate="0.005" aria-pressed="false">0.005</button><button type="button" data-rate="0.25" aria-pressed="false">0.25</button><button type="button" class="play">Play</button></div>
 <canvas id="net-canvas" role="img" aria-label="A small neural network being trained by gradient descent, with its error curve"></canvas>
@@ -158,6 +178,7 @@ figcaption{font-size:15px;color:var(--muted)}
 <figcaption>A real network with 12 hidden units, trained in your browser by gradient descent for up to 3000 steps. The learning rate decides whether training is fast, slow or unstable.</figcaption>
 </figure>
 </article>
+<p class="papers">Examples of applications follow M. Ruzhansky’s talk “Mathematical methods for healthcare and computation”, ICTH 2026, Almaty.</p>
 </section>
 <section>
 <h2>Grants and awards</h2>
@@ -445,8 +466,32 @@ function playNet(){
     ()=>{if(training.bad)$('net-text').textContent='Diverged after '+n+' steps: the learning rate is too large.'});
 }
 
+// 6. First Dirichlet mode of a rectangle and of a disc, both of area 1
+const J01=2.404825557695773,discL=Math.PI*J01*J01,rectL=a=>Math.PI**2*(a+1/a);
+const J0=x=>{let s=1,t=1;for(let k=1;k<20;k++){t*=-x*x/4/k/k;s+=t}return s};
+let clock=0;
+function drum(){
+  const a=+$('drum-range').value,L=rectL(a),p=pen('drum');
+  $('drum-text').textContent='λ₁ rectangle = '+L.toFixed(2)+' > λ₁ disc = '+discL.toFixed(2);
+  if(!p)return;
+  const R=1/Math.sqrt(Math.PI),W=Math.sqrt(a),B=1/W,u=Math.min((p.w-30)/(Math.sqrt(3)+2*R),(p.h-40)/(2*R)),c=p.c;
+  const total=u*(Math.sqrt(3)+2*R)+24,x0=(p.w-total)/2,cy=(p.h-24)/2,cx=x0+u*Math.sqrt(3)/2,dx0=x0+total-u*R;
+  const cell=(x,y,s,v)=>{c.globalAlpha=Math.min(1,Math.abs(v));c.fillStyle=p.col(v>0?'red':'accent');c.fillRect(x,y,s,s)};
+  const paint=(ox,w,hh,f)=>{const s=2;for(let x=Math.floor(ox-w/2)-ox;x<w/2;x+=s)for(let y=Math.floor(cy-hh/2)-cy;y<hh/2;y+=s)cell(ox+x,cy+y,s,f((x+s/2)/u,(y+s/2)/u))};
+  const A=Math.cos(Math.sqrt(L)*clock),D=Math.cos(Math.sqrt(discL)*clock);
+  c.save();c.beginPath();c.rect(cx-u*W/2,cy-u*B/2,u*W,u*B);c.clip();
+  paint(cx,u*W,u*B,(x,y)=>A*Math.cos(Math.PI*x/W)*Math.cos(Math.PI*y/B));c.restore();
+  c.save();c.beginPath();c.arc(dx0,cy,u*R,0,7);c.clip();
+  paint(dx0,2*u*R,2*u*R,(x,y)=>{const q=Math.hypot(x,y)/R;return q<1?D*J0(J01*q):0});c.restore();
+  c.globalAlpha=1;c.strokeStyle=p.col('ink');c.lineWidth=2;
+  c.strokeRect(cx-u*W/2,cy-u*B/2,u*W,u*B);c.beginPath();c.arc(dx0,cy,u*R,0,7);c.stroke();
+  p.label('rectangle',cx,p.h-6,'muted','center');p.label('disc',dx0,p.h-6,'muted','center');
+}
+$('drum-range').oninput=()=>{stop('drum');clock=0;drum()};
+const playDrum=()=>animate('drum',8000,k=>{$('drum-range').value=3-2*Math.min(1,k*1.25);clock=5*k;drum()},()=>{clock=0;drum()});
+
 // Shared wiring
-const demos={hardy:[playHardy,hardy],heat:[playHeat,heat],shannon:[playShannon,shannon],memory:[playMemory,memory],net:[playNet,net]};
+const demos={hardy:[playHardy,hardy],heat:[playHeat,heat],shannon:[playShannon,shannon],memory:[playMemory,memory],net:[playNet,net],drum:[playDrum,drum]};
 function choose(attr,set){
   const all=document.querySelectorAll('['+attr+']');
   all.forEach(b=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.getAttribute(attr))});
