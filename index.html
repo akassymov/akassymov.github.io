@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,15 +11,11 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
 .wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
-.langs{display:flex;gap:8px;justify-content:flex-end}
-button{font:inherit;font-size:15px;padding:8px 14px;background:none;color:var(--muted);border:1px solid var(--line);border-radius:6px;cursor:pointer}
-button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 h1{font-size:36px;line-height:1.2;margin:24px 0 8px}
 h2{font-size:22px;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
 p{margin:0 0 12px}ul,ol{margin:0;padding-left:22px}li{margin-bottom:8px}
 .role{color:var(--muted)}
 a{color:var(--accent)}
-[data-lang=kk] .en,[data-lang=en] .kk{display:none}
 .tl{list-style:none;padding:0}.tl li{display:grid;grid-template-columns:110px 1fr;gap:12px}.yr{color:var(--muted)}
 .pubs{font-size:16px;padding-left:34px}.pubs li{overflow-wrap:anywhere}
 @media (max-width:480px){.tl li{grid-template-columns:1fr;gap:0}}
@@ -31,181 +27,167 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
-<!-- class="kk" - казахский текст, class="en" - английский. При правке меняйте оба. -->
 <div class="wrap">
-<nav class="langs" aria-label="Тіл / Language">
-<button type="button" data-set="en" lang="en">English</button>
-<button type="button" data-set="kk" lang="kk">Қазақша</button>
-</nav>
 <main>
 <header>
-<h1 class="kk" lang="kk">Айдын Қасымов</h1><h1 class="en" lang="en">Aidyn Kassymov</h1>
-<p class="role kk" lang="kk">Аға ғылыми қызметкер, Гент университеті, Гент, Бельгия<br>Бас ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</p><p class="role en" lang="en">Senior Researcher, Ghent University, Ghent, Belgium<br>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</p>
+<h1>Aidyn Kassymov</h1>
+<p class="role">Senior Researcher, Ghent University, Ghent, Belgium<br>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</p>
 </header>
-<nav class="tabs" aria-label="Мәзір / Menu">
-<a href="#en-home" data-tab="home"><span class="kk" lang="kk">Басты бет</span><span class="en" lang="en">Home</span></a>
-<a href="#en-research" data-tab="research"><span class="kk" lang="kk">Ғылыми қызығушылықтар</span><span class="en" lang="en">Research interests</span></a>
-<a href="#en-teaching" data-tab="teaching"><span class="kk" lang="kk">Оқытушылық қызмет</span><span class="en" lang="en">Teaching</span></a>
-<a href="#en-publications" data-tab="publications"><span class="kk" lang="kk">Жарияланымдар</span><span class="en" lang="en">Publications</span></a>
+<nav class="tabs" aria-label="Menu">
+<a href="#home" data-tab="home">Home</a>
+<a href="#research" data-tab="research">Research interests</a>
+<a href="#teaching" data-tab="teaching">Teaching</a>
+<a href="#publications" data-tab="publications">Publications</a>
 </nav>
 <div class="panel" data-panel="home">
 <section>
-<h2 class="kk" lang="kk">Қызметі</h2><h2 class="en" lang="en">Positions</h2>
+<h2>Positions</h2>
 <ul class="tl">
-<li><span class="yr">2026 –</span><div><span class="kk" lang="kk">Аға ғылыми қызметкер, Гент университеті, Гент, Бельгия</span><span class="en" lang="en">Senior Researcher, Ghent University, Ghent, Belgium</span></div></li>
-<li><span class="yr">2024 –</span><div><span class="kk" lang="kk">Бас ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</span><span class="en" lang="en">Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</span></div></li>
-<li><span class="yr">2022–2024</span><div><span class="kk" lang="kk">Аға ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</span><span class="en" lang="en">Senior Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</span></div></li>
-<li><span class="yr">2021–2023</span><div><span class="kk" lang="kk">Постдокторант, Гент университеті, Гент, Бельгия</span><span class="en" lang="en">PostDoc, Ghent University, Ghent, Belgium</span></div></li>
-<li><span class="yr">2020–2022</span><div><span class="kk" lang="kk">Жетекші ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</span><span class="en" lang="en">Leading Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</span></div></li>
-<li><span class="yr">2019–2024</span><div><span class="kk" lang="kk">Ғылыми қызметкер, Назарбаев Университеті, Астана</span><span class="en" lang="en">Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
-<li><span class="yr">2017–2020</span><div><span class="kk" lang="kk">Ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</span><span class="en" lang="en">Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</span></div></li>
-<li><span class="yr">2013–2017</span><div><span class="kk" lang="kk">Кіші ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</span><span class="en" lang="en">Junior Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</span></div></li>
+<li><span class="yr">2026 –</span><div>Senior Researcher, Ghent University, Ghent, Belgium</div></li>
+<li><span class="yr">2024 –</span><div>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</div></li>
+<li><span class="yr">2022–2024</span><div>Senior Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</div></li>
+<li><span class="yr">2021–2023</span><div>PostDoc, Ghent University, Ghent, Belgium</div></li>
+<li><span class="yr">2020–2022</span><div>Leading Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</div></li>
+<li><span class="yr">2019–2024</span><div>Researcher, Nazarbayev University, Astana, Kazakhstan</div></li>
+<li><span class="yr">2017–2020</span><div>Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</div></li>
+<li><span class="yr">2013–2017</span><div>Junior Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</div></li>
 </ul>
 </section>
 <section>
-<h2 class="kk" lang="kk">Білімі және ғылыми атағы</h2><h2 class="en" lang="en">Education and academic title</h2>
+<h2>Education and academic title</h2>
 <ul class="tl">
-<li><span class="yr">2024</span><div><span class="kk" lang="kk">Математика бойынша қауымдастырылған профессор, ҚР Ғылым және жоғары білім министрлігі</span><span class="en" lang="en">Associate Professor of Mathematics, Ministry of Science and Higher Education of the Republic of Kazakhstan</span></div></li>
-<li><span class="yr">2017–2020</span><div><span class="kk" lang="kk">Математика бойынша PhD, бірлескен бағдарлама: Гент университеті, Гент, Бельгия және әл-Фараби атындағы ҚазҰУ, Алматы. Ғылыми жетекшілері: Prof. Durvudkhan Suragan, Prof. Michael Ruzhansky</span><span class="en" lang="en">PhD in Mathematics, joint program: Ghent University, Ghent, Belgium and Al-Farabi Kazakh National University, Almaty, Kazakhstan. Supervisors: Prof. Durvudkhan Suragan and Prof. Michael Ruzhansky</span></div></li>
-<li><span class="yr">2015–2017</span><div><span class="kk" lang="kk">Математика магистрі, бірлескен бағдарлама: Математика және математикалық модельдеу институты, Алматы және әл-Фараби атындағы ҚазҰУ, Алматы. Ғылыми жетекшісі: Prof. Durvudkhan Suragan</span><span class="en" lang="en">Master in Mathematics, joint program: Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan and Al-Farabi Kazakh National University, Almaty, Kazakhstan. Supervisor: Prof. Durvudkhan Suragan</span></div></li>
-<li><span class="yr">2011–2015</span><div><span class="kk" lang="kk">Математика бакалавры, әл-Фараби атындағы ҚазҰУ, Алматы. Ғылыми жетекшісі: Prof. Muratkhan Dauylbaev</span><span class="en" lang="en">Bachelor in Mathematics, Al-Farabi Kazakh National University, Almaty, Kazakhstan. Supervisor: Prof. Muratkhan Dauylbaev</span></div></li>
-<li><span class="yr">2009–2011</span><div><span class="kk" lang="kk">О. Жәутіков атындағы республикалық мамандандырылған физика-математика мектеп-интернаты, Алматы</span><span class="en" lang="en">Republican Specialised Physics and Mathematics Boarding School named after O. Zhautykov, Almaty, Kazakhstan</span></div></li>
+<li><span class="yr">2024</span><div>Associate Professor of Mathematics, Ministry of Science and Higher Education of the Republic of Kazakhstan</div></li>
+<li><span class="yr">2017–2020</span><div>PhD in Mathematics, joint program: Ghent University, Ghent, Belgium and Al-Farabi Kazakh National University, Almaty, Kazakhstan. Supervisors: Prof. Durvudkhan Suragan and Prof. Michael Ruzhansky</div></li>
+<li><span class="yr">2015–2017</span><div>Master in Mathematics, joint program: Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan and Al-Farabi Kazakh National University, Almaty, Kazakhstan. Supervisor: Prof. Durvudkhan Suragan</div></li>
+<li><span class="yr">2011–2015</span><div>Bachelor in Mathematics, Al-Farabi Kazakh National University, Almaty, Kazakhstan. Supervisor: Prof. Muratkhan Dauylbaev</div></li>
+<li><span class="yr">2009–2011</span><div>Republican Specialised Physics and Mathematics Boarding School named after O. Zhautykov, Almaty, Kazakhstan</div></li>
 </ul>
 </section>
 <section>
-<h2 class="kk" lang="kk">Тілдер</h2><h2 class="en" lang="en">Languages</h2>
-<p class="kk" lang="kk">Қазақ (ана тілі), орыс (ана тілі), ағылшын (еркін)</p><p class="en" lang="en">Kazakh (native), Russian (native), English (fluent)</p>
+<h2>Languages</h2>
+<p>Kazakh (native), Russian (native), English (fluent)</p>
 </section>
 <section>
-<h2 class="kk" lang="kk">Байланыс</h2><h2 class="en" lang="en">Contact</h2>
+<h2>Contact</h2>
 <p>Department of Mathematics: Analysis, Logic and Discrete Mathematics<br>Krijgslaan 281, Building S8, Ghent, Belgium</p>
 <p>Email: <a href="mailto:aidyn.kassymov@ugent.be">aidyn.kassymov@ugent.be</a>, <a href="mailto:kassymov@math.kz">kassymov@math.kz</a><br>GitHub: <a href="https://github.com/akassymov">akassymov</a></p>
 </section>
 </div>
 <div class="panel" data-panel="research">
 <section>
-<h2 class="kk" lang="kk">Ғылыми қызығушылықтар</h2><h2 class="en" lang="en">Research interests</h2>
+<h2>Research interests</h2>
 <ul>
-<li><span class="kk" lang="kk">Функционалдық теңсіздіктер: Харди, Соболев, Штейн–Вейс, Ляпунов типті</span><span class="en" lang="en">Functional inequalities: Hardy, Sobolev, Stein–Weiss and Lyapunov types</span></li>
-<li><span class="kk" lang="kk">Біртекті, стратификацияланған және градуирленген Ли топтарындағы талдау</span><span class="en" lang="en">Analysis on homogeneous, stratified and graded Lie groups</span></li>
-<li><span class="kk" lang="kk">Дербес туындылы дифференциалдық теңдеулер, соның ішінде бөлшек ретті теңдеулер</span><span class="en" lang="en">Partial differential equations, including fractional equations</span></li>
+<li>Functional inequalities: Hardy, Sobolev, Stein–Weiss and Lyapunov types</li>
+<li>Analysis on homogeneous, stratified and graded Lie groups</li>
+<li>Partial differential equations, including fractional equations</li>
+<li>Optimization theory for neural networks</li>
 </ul>
 </section>
 <section>
-<h2 class="kk" lang="kk">Гранттар мен марапаттар</h2><h2 class="en" lang="en">Grants and awards</h2>
+<h2>Grants and awards</h2>
 <ul class="tl">
-<li><span class="yr">2024–2026</span><div><span class="kk" lang="kk">Аға ғалымдарға арналған грант №AP23484106, «Fractional functional inequalities on metric measure spaces», жоба жетекшісі</span><span class="en" lang="en">Grant for senior scientists №AP23484106, “Fractional functional inequalities on metric measure spaces”, project supervisor</span></div></li>
-<li><span class="yr">2024</span><div><span class="kk" lang="kk">«Үздік ғылыми қызметкер – 2024» сыйлығы, ҚР Ғылым және жоғары білім министрлігі</span><span class="en" lang="en">“Best Scientists Award–2024”, Ministry of Science and Higher Education of the Republic of Kazakhstan</span></div></li>
-<li><span class="yr">2022–2024</span><div><span class="kk" lang="kk">Жас ғалымдарға арналған грант №AP13067894, «On a Lyapunov type inequality», жоба жетекшісі</span><span class="en" lang="en">Grant for young scientists №AP13067894, “On a Lyapunov type inequality”, project supervisor</span></div></li>
-<li><span class="yr">2019</span><div><span class="kk" lang="kk">Талантты жас ғалымдарға арналған мемлекеттік ғылыми стипендия</span><span class="en" lang="en">State scientific scholarship for talented young scientists</span></div></li>
-<li><span class="yr">2013</span><div><span class="kk" lang="kk">Студенттердің республикалық математикалық олимпиадасы, 1-орын, әл-Фараби атындағы ҚазҰУ</span><span class="en" lang="en">1st place, Republican student mathematical olympiad, Al-Farabi KazNU</span></div></li>
+<li><span class="yr">2024–2026</span><div>Grant for senior scientists №AP23484106, “Fractional functional inequalities on metric measure spaces”, project supervisor</div></li>
+<li><span class="yr">2024</span><div>“Best Scientists Award–2024”, Ministry of Science and Higher Education of the Republic of Kazakhstan</div></li>
+<li><span class="yr">2022–2024</span><div>Grant for young scientists №AP13067894, “On a Lyapunov type inequality”, project supervisor</div></li>
+<li><span class="yr">2019</span><div>State scientific scholarship for talented young scientists</div></li>
+<li><span class="yr">2013</span><div>1st place, Republican student mathematical olympiad, Al-Farabi KazNU</div></li>
 </ul>
 </section>
 <section>
-<h2 class="kk" lang="kk">Ғылыми сапарлар</h2><h2 class="en" lang="en">Research visits and invited talks</h2>
+<h2>Research visits and invited talks</h2>
 <ul class="tl">
-<li><span class="yr">2024</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Гент университеті, 16 шілде – 24 тамыз</span><span class="en" lang="en">Invited Research Visitor, Ghent University, 16 July – 24 August</span></div></li>
-<li><span class="yr">2023</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Queen Mary University of London, 8–12 қаңтар</span><span class="en" lang="en">Invited Researcher, Queen Mary University of London, 8–12 January</span></div></li>
-<li><span class="yr">2022</span><div><span class="kk" lang="kk">Шақырылған баяндамашы, «Noncommutative Analysis and PDEs» семинары, Лондон математикалық қоғамы, 29–30 қараша</span><span class="en" lang="en">Invited Speaker, workshop “Noncommutative Analysis and PDEs”, London Mathematical Society, 29–30 November</span></div></li>
-<li><span class="yr">2021</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Назарбаев Университеті, Астана</span><span class="en" lang="en">Invited Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
-<li><span class="yr">2019</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Назарбаев Университеті, Астана</span><span class="en" lang="en">Invited Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
-<li><span class="yr">2016</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Imperial College London</span><span class="en" lang="en">Invited Researcher, Imperial College London</span></div></li>
+<li><span class="yr">2024</span><div>Invited Research Visitor, Ghent University, 16 July – 24 August</div></li>
+<li><span class="yr">2023</span><div>Invited Researcher, Queen Mary University of London, 8–12 January</div></li>
+<li><span class="yr">2022</span><div>Invited Speaker, workshop “Noncommutative Analysis and PDEs”, London Mathematical Society, 29–30 November</div></li>
+<li><span class="yr">2021</span><div>Invited Researcher, Nazarbayev University, Astana, Kazakhstan</div></li>
+<li><span class="yr">2019</span><div>Invited Researcher, Nazarbayev University, Astana, Kazakhstan</div></li>
+<li><span class="yr">2016</span><div>Invited Researcher, Imperial College London</div></li>
 </ul>
 </section>
 </div>
 <div class="panel" data-panel="teaching">
 <section>
-<h2 class="kk" lang="kk">Оқытушылық қызмет</h2><h2 class="en" lang="en">Teaching</h2>
+<h2>Teaching</h2>
 <ul>
-<li><span class="kk" lang="kk">Дербес туындылы дифференциалдық теңдеулер, дәріскер, Гент университеті, 2026 жылғы күз</span><span class="en" lang="en">Partial Differential Equations, Lecturer, Ghent University, Autumn 2026</span></li>
+<li>Partial Differential Equations, Lecturer, Ghent University, Autumn 2026</li>
 </ul>
 </section>
 <section>
-<h2 class="kk" lang="kk">PhD докторанттары</h2><h2 class="en" lang="en">PhD students</h2>
+<h2>PhD students</h2>
 <ul>
-<li><span class="kk" lang="kk">Gulnur Zaur, 2023 жылдан бері (Prof. Michael Ruzhansky-мен бірлескен жетекшілік)</span><span class="en" lang="en">Gulnur Zaur, 2023–present (co-supervised with Prof. Michael Ruzhansky)</span></li>
+<li>Gulnur Zaur, 2023–present (co-supervised with Prof. Michael Ruzhansky)</li>
 </ul>
 </section>
 <section>
-<h2 class="kk" lang="kk">PhD диссертацияларының сарапшысы</h2><h2 class="en" lang="en">PhD examiner</h2>
+<h2>PhD examiner</h2>
 <ul>
-<li><span class="kk" lang="kk">Bakhytzhan Ozbekbay, әл-Фараби атындағы ҚазҰУ, 2026</span><span class="en" lang="en">Bakhytzhan Ozbekbay, Al-Farabi Kazakh National University, 2026</span></li>
-<li><span class="kk" lang="kk">Nurlan Yerkinbayev, әл-Фараби атындағы ҚазҰУ, 2026</span><span class="en" lang="en">Nurlan Yerkinbayev, Al-Farabi Kazakh National University, 2026</span></li>
-<li><span class="kk" lang="kk">Aigerim Kalidolday, Еуразия ұлттық университеті, 2025</span><span class="en" lang="en">Aigerim Kalidolday, Eurasian National University, 2025</span></li>
+<li>Bakhytzhan Ozbekbay, Al-Farabi Kazakh National University, 2026</li>
+<li>Nurlan Yerkinbayev, Al-Farabi Kazakh National University, 2026</li>
+<li>Aigerim Kalidolday, Eurasian National University, 2025</li>
 </ul>
 </section>
 </div>
 <div class="panel" data-panel="publications">
 <section>
-<h2 class="kk" lang="kk">Жарияланымдар</h2><h2 class="en" lang="en">Publications</h2>
+<h2>Publications</h2>
 <ol class="pubs">
-<li>Multiplicity results for subelliptic problems with Hardy potential on stratified Lie groups. <b>Opuscula Math.</b>, 46(5), 599–622, 2026. <span class="kk" lang="kk">(бірлескен авторлар: Y. Aikyn, M. Ruzhansky)</span><span class="en" lang="en">(with Y. Aikyn, M. Ruzhansky)</span></li>
-<li>Fujita exponent for the semilinear Dunkl heat equation. <b>Discrete and Continuous Dynamical Systems-S</b>, 2026. <span class="kk" lang="kk">(бірлескен авторлар: N. Tokmagambetov)</span><span class="en" lang="en">(with N. Tokmagambetov)</span> <a href="https://doi.org/10.3934/dcdss.2026204">doi:10.3934/dcdss.2026204</a></li>
-<li>Logarithmic Hardy–Rellich inequalities on Lie groups. <b>Rev. Real Acad. Cienc. Exactas Fis. Nat. Ser. A-Mat.</b>, 2026. <span class="kk" lang="kk">(бірлескен авторлар: M. Chatzakou, M. Ruzhansky)</span><span class="en" lang="en">(with M. Chatzakou, M. Ruzhansky)</span> <a href="https://doi.org/10.1007/s13398-026-01869-7">doi:10.1007/s13398-026-01869-7</a></li>
-<li>Fujita exponent for heat equation with Hörmander vector fields. <b>Ann. Mat. Pura Appl.</b>, 2026. <span class="kk" lang="kk">(бірлескен авторлар: M. Chatzakou, M. Ruzhansky)</span><span class="en" lang="en">(with M. Chatzakou, M. Ruzhansky)</span> <a href="https://doi.org/10.1007/s10231-026-01683-3">doi:10.1007/s10231-026-01683-3</a></li>
-<li>The Stein–Weiss–Adams Inequality for Generalized Morrey Spaces on Homogeneous Lie Groups. <b>Journal of Mathematical Sciences (United States)</b>, 2025. <span class="kk" lang="kk">(бірлескен авторлар: G. Zaur)</span><span class="en" lang="en">(with G. Zaur)</span></li>
-<li>Lyapunov-type inequality and positive solutions for a nonlinear fractional boundary value problem. <b>Rend. Circ. Mat. Palermo, II. Ser</b>, 2024. <span class="kk" lang="kk">(бірлескен авторлар: B. Torebek)</span><span class="en" lang="en">(with B. Torebek)</span> <a href="https://doi.org/10.1007/s12215-024-01124-1">doi:10.1007/s12215-024-01124-1</a></li>
-<li>Fractional Hardy type inequalities on homogeneous Lie groups in the case <i>Q</i> &lt; <i>sp</i>. <b>Illinois Journal of Mathematics</b>, 68(3), 415–431, 2024. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span></li>
-<li>Logarithmic Sobolev-Type Inequalities on Lie Groups. <b>The Journal of Geometric Analysis</b>, 34(275), 2024. <span class="kk" lang="kk">(бірлескен авторлар: M. Chatzakou, M. Ruzhansky)</span><span class="en" lang="en">(with M. Chatzakou, M. Ruzhansky)</span></li>
-<li>On fractional inequalities on metric measure spaces with polar decomposition. <b>Forum Math.</b>. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, G. Zaur)</span><span class="en" lang="en">(with M. Ruzhansky, G. Zaur)</span> <a href="https://doi.org/10.1515/forum-2024-0056">doi:10.1515/forum-2024-0056</a></li>
-<li>Functional inequalities on symmetric spaces of noncompact type and applications. <b>The Journal of Geometric Analysis</b>, 34(7), 1–41, 2024. <span class="kk" lang="kk">(бірлескен авторлар: V. Kumar, M. Ruzhansky)</span><span class="en" lang="en">(with V. Kumar, M. Ruzhansky)</span></li>
-<li>Anisotropic Shannon inequality. <b>Osaka J. Math.</b>, 61(1), 79–89, 2024. <span class="kk" lang="kk">(бірлескен авторлар: M. Chatzakou, M. Ruzhansky)</span><span class="en" lang="en">(with M. Chatzakou, M. Ruzhansky)</span></li>
-<li>Rayleigh-Faber-Krahn, Lyapunov and Hartmann-Wintner inequalities for fractional elliptic problems. <b>Mediterr. J. Math.</b>, 20(3), 119, 2023. <span class="kk" lang="kk">(бірлескен авторлар: B. Torebek, M. Ruzhansky)</span><span class="en" lang="en">(with B. Torebek, M. Ruzhansky)</span></li>
-<li>Stein-Weiss-Adams inequality on Morrey spaces. <b>Journal of Functional Analysis</b>, 285(11), 110152, 2023. <span class="kk" lang="kk">(бірлескен авторлар: M.A. Ragusa, M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M.A. Ragusa, M. Ruzhansky, D. Suragan)</span></li>
-<li>Hardy inequalities on metric measure spaces, III: the case <i>q</i> ≤ <i>p</i> ≤ 0 and applications. <b>Proceedings of the Royal Society A</b>, 479(2269), 20220307, 2023. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span></li>
-<li>Anisotropic Fractional Gagliardo-Nirenberg, Weighted Caffarelli-Kohn-Nirenberg and Lyapunov-type Inequalities, and Applications to Riesz Potentials and p-sub-Laplacian Systems. <b>Potential Analysis</b>, 2022. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span> <a href="https://doi.org/10.1007/s11118-022-10029-6">doi:10.1007/s11118-022-10029-6</a></li>
-<li>Reverse Stein-Weiss, Hardy-Littlewood-Sobolev, Hardy, Sobolev and Caffarelli-Kohn-Nirenberg inequalities on homogeneous groups. <b>Forum Math.</b>, 2022. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span> <a href="https://doi.org/10.1515/forum-2021-0110">doi:10.1515/forum-2021-0110</a></li>
-<li>Multi-term time-fractional diffusion equation and system: mild solutions and critical exponents. <b>Publicationes Mathematicae Debrecen</b>, 295–321, 2022. <span class="kk" lang="kk">(бірлескен авторлар: N. Tokmagambetov, B. Torebek)</span><span class="en" lang="en">(with N. Tokmagambetov, B. Torebek)</span></li>
-<li>Non-blow-up and blow-up results to heat equations with logarithmic nonlinearity on stratified groups. <b>Quaestiones Mathematicae</b>, 2022. <span class="kk" lang="kk">(бірлескен авторлар: A. Kashkynbayev, D. Suragan)</span><span class="en" lang="en">(with A. Kashkynbayev, D. Suragan)</span></li>
-<li>Blow-up results for viscoelastic wave equations with damping terms on stratified groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 2022. <span class="kk" lang="kk">(бірлескен авторлар: A. Kashkynbayev, D. Suragan)</span><span class="en" lang="en">(with A. Kashkynbayev, D. Suragan)</span> <a href="https://doi.org/10.1007/s40840-022-01308-x">doi:10.1007/s40840-022-01308-x</a></li>
-<li>Reverse integral Hardy inequalities on metric measure spaces. <b>Ann. Acad. Sci. Fenn. Math.</b>, 2022. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span></li>
-<li>Lyapunov, Hartman-Wintner and De La Vallée Poussin-type inequalities for fractional elliptic boundary value problems. <b>Complex Var. Elliptic Equ.</b>, 67(1), 246–258, 2022. <span class="kk" lang="kk">(бірлескен авторлар: M. Kirane, B. Torebek)</span><span class="en" lang="en">(with M. Kirane, B. Torebek)</span></li>
-<li>Existence of solutions for p-sub-Laplacians with nonlinear sources on the Heisenberg group. <b>Complex Var. Elliptic Equ.</b>, 66(4), 614–625, 2021. <span class="kk" lang="kk">(бірлескен авторлар: D. Suragan)</span><span class="en" lang="en">(with D. Suragan)</span></li>
-<li>Lyapunov-type inequalities for a nonlinear fractional boundary value problem. <b>Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas</b>, 115(1), 1–10, 2021. <span class="kk" lang="kk">(бірлескен авторлар: B. Torebek)</span><span class="en" lang="en">(with B. Torebek)</span></li>
-<li>Sobolev, Hardy, Gagliardo–Nirenberg, and Caffarelli–Kohn–Nirenberg-type inequalities for some fractional derivatives. <b>Banach Journal of Mathematical Analysis</b>, 15(1), 1–24. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, N. Tokmagambetov, B. Torebek)</span><span class="en" lang="en">(with M. Ruzhansky, N. Tokmagambetov, B. Torebek)</span></li>
-<li>Multiplicity of positive solutions for a nonlinear equation with a Hardy potential on the Heisenberg group. <b>Bulletin des Sciences Mathématiques</b>, 102916, 2020. <span class="kk" lang="kk">(бірлескен авторлар: D. Suragan)</span><span class="en" lang="en">(with D. Suragan)</span></li>
-<li>Fractional Hardy-Sobolev inequalities and existence results for fractional sub-Laplacians. <b>Journal of Mathematical Sciences</b>, 250(2), 337–350, 2020. <span class="kk" lang="kk">(бірлескен авторлар: D. Suragan)</span><span class="en" lang="en">(with D. Suragan)</span></li>
-<li>Fractional logarithmic inequalities and blow-up results with logarithmic nonlinearity on homogeneous groups. <b>Nonlinear Differential Equations and Applications NoDEA</b>, 27(1), 1–19, 2020. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span></li>
-<li>Nonexistence Results for the Hyperbolic-Type Equations on Graded Lie Groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 43(6), 4223–4243, 2020. <span class="kk" lang="kk">(бірлескен авторлар: N. Tokmagambetov, B. Torebek)</span><span class="en" lang="en">(with N. Tokmagambetov, B. Torebek)</span></li>
-<li>Lyapunov-type inequalities for the fractional p-sub-Laplacian. <b>Advances in Operator Theory</b>, 5, 435–452, 2020. <span class="kk" lang="kk">(бірлескен авторлар: D. Suragan)</span><span class="en" lang="en">(with D. Suragan)</span></li>
+<li>Multiplicity results for subelliptic problems with Hardy potential on stratified Lie groups. <b>Opuscula Math.</b>, 46(5), 599–622, 2026. (with Y. Aikyn, M. Ruzhansky)</li>
+<li>Fujita exponent for the semilinear Dunkl heat equation. <b>Discrete and Continuous Dynamical Systems-S</b>, 2026. (with N. Tokmagambetov) <a href="https://doi.org/10.3934/dcdss.2026204">doi:10.3934/dcdss.2026204</a></li>
+<li>Logarithmic Hardy–Rellich inequalities on Lie groups. <b>Rev. Real Acad. Cienc. Exactas Fis. Nat. Ser. A-Mat.</b>, 2026. (with M. Chatzakou, M. Ruzhansky) <a href="https://doi.org/10.1007/s13398-026-01869-7">doi:10.1007/s13398-026-01869-7</a></li>
+<li>Fujita exponent for heat equation with Hörmander vector fields. <b>Ann. Mat. Pura Appl.</b>, 2026. (with M. Chatzakou, M. Ruzhansky) <a href="https://doi.org/10.1007/s10231-026-01683-3">doi:10.1007/s10231-026-01683-3</a></li>
+<li>The Stein–Weiss–Adams Inequality for Generalized Morrey Spaces on Homogeneous Lie Groups. <b>Journal of Mathematical Sciences (United States)</b>, 2025. (with G. Zaur)</li>
+<li>Lyapunov-type inequality and positive solutions for a nonlinear fractional boundary value problem. <b>Rend. Circ. Mat. Palermo, II. Ser</b>, 2024. (with B. Torebek) <a href="https://doi.org/10.1007/s12215-024-01124-1">doi:10.1007/s12215-024-01124-1</a></li>
+<li>Fractional Hardy type inequalities on homogeneous Lie groups in the case <i>Q</i> &lt; <i>sp</i>. <b>Illinois Journal of Mathematics</b>, 68(3), 415–431, 2024. (with M. Ruzhansky, D. Suragan)</li>
+<li>Logarithmic Sobolev-Type Inequalities on Lie Groups. <b>The Journal of Geometric Analysis</b>, 34(275), 2024. (with M. Chatzakou, M. Ruzhansky)</li>
+<li>On fractional inequalities on metric measure spaces with polar decomposition. <b>Forum Math.</b>. (with M. Ruzhansky, G. Zaur) <a href="https://doi.org/10.1515/forum-2024-0056">doi:10.1515/forum-2024-0056</a></li>
+<li>Functional inequalities on symmetric spaces of noncompact type and applications. <b>The Journal of Geometric Analysis</b>, 34(7), 1–41, 2024. (with V. Kumar, M. Ruzhansky)</li>
+<li>Anisotropic Shannon inequality. <b>Osaka J. Math.</b>, 61(1), 79–89, 2024. (with M. Chatzakou, M. Ruzhansky)</li>
+<li>Rayleigh-Faber-Krahn, Lyapunov and Hartmann-Wintner inequalities for fractional elliptic problems. <b>Mediterr. J. Math.</b>, 20(3), 119, 2023. (with B. Torebek, M. Ruzhansky)</li>
+<li>Stein-Weiss-Adams inequality on Morrey spaces. <b>Journal of Functional Analysis</b>, 285(11), 110152, 2023. (with M.A. Ragusa, M. Ruzhansky, D. Suragan)</li>
+<li>Hardy inequalities on metric measure spaces, III: the case <i>q</i> ≤ <i>p</i> ≤ 0 and applications. <b>Proceedings of the Royal Society A</b>, 479(2269), 20220307, 2023. (with M. Ruzhansky, D. Suragan)</li>
+<li>Anisotropic Fractional Gagliardo-Nirenberg, Weighted Caffarelli-Kohn-Nirenberg and Lyapunov-type Inequalities, and Applications to Riesz Potentials and p-sub-Laplacian Systems. <b>Potential Analysis</b>, 2022. (with M. Ruzhansky, D. Suragan) <a href="https://doi.org/10.1007/s11118-022-10029-6">doi:10.1007/s11118-022-10029-6</a></li>
+<li>Reverse Stein-Weiss, Hardy-Littlewood-Sobolev, Hardy, Sobolev and Caffarelli-Kohn-Nirenberg inequalities on homogeneous groups. <b>Forum Math.</b>, 2022. (with M. Ruzhansky, D. Suragan) <a href="https://doi.org/10.1515/forum-2021-0110">doi:10.1515/forum-2021-0110</a></li>
+<li>Multi-term time-fractional diffusion equation and system: mild solutions and critical exponents. <b>Publicationes Mathematicae Debrecen</b>, 295–321, 2022. (with N. Tokmagambetov, B. Torebek)</li>
+<li>Non-blow-up and blow-up results to heat equations with logarithmic nonlinearity on stratified groups. <b>Quaestiones Mathematicae</b>, 2022. (with A. Kashkynbayev, D. Suragan)</li>
+<li>Blow-up results for viscoelastic wave equations with damping terms on stratified groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 2022. (with A. Kashkynbayev, D. Suragan) <a href="https://doi.org/10.1007/s40840-022-01308-x">doi:10.1007/s40840-022-01308-x</a></li>
+<li>Reverse integral Hardy inequalities on metric measure spaces. <b>Ann. Acad. Sci. Fenn. Math.</b>, 2022. (with M. Ruzhansky, D. Suragan)</li>
+<li>Lyapunov, Hartman-Wintner and De La Vallée Poussin-type inequalities for fractional elliptic boundary value problems. <b>Complex Var. Elliptic Equ.</b>, 67(1), 246–258, 2022. (with M. Kirane, B. Torebek)</li>
+<li>Existence of solutions for p-sub-Laplacians with nonlinear sources on the Heisenberg group. <b>Complex Var. Elliptic Equ.</b>, 66(4), 614–625, 2021. (with D. Suragan)</li>
+<li>Lyapunov-type inequalities for a nonlinear fractional boundary value problem. <b>Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas</b>, 115(1), 1–10, 2021. (with B. Torebek)</li>
+<li>Sobolev, Hardy, Gagliardo–Nirenberg, and Caffarelli–Kohn–Nirenberg-type inequalities for some fractional derivatives. <b>Banach Journal of Mathematical Analysis</b>, 15(1), 1–24. (with M. Ruzhansky, N. Tokmagambetov, B. Torebek)</li>
+<li>Multiplicity of positive solutions for a nonlinear equation with a Hardy potential on the Heisenberg group. <b>Bulletin des Sciences Mathématiques</b>, 102916, 2020. (with D. Suragan)</li>
+<li>Fractional Hardy-Sobolev inequalities and existence results for fractional sub-Laplacians. <b>Journal of Mathematical Sciences</b>, 250(2), 337–350, 2020. (with D. Suragan)</li>
+<li>Fractional logarithmic inequalities and blow-up results with logarithmic nonlinearity on homogeneous groups. <b>Nonlinear Differential Equations and Applications NoDEA</b>, 27(1), 1–19, 2020. (with M. Ruzhansky, D. Suragan)</li>
+<li>Nonexistence Results for the Hyperbolic-Type Equations on Graded Lie Groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 43(6), 4223–4243, 2020. (with N. Tokmagambetov, B. Torebek)</li>
+<li>Lyapunov-type inequalities for the fractional p-sub-Laplacian. <b>Advances in Operator Theory</b>, 5, 435–452, 2020. (with D. Suragan)</li>
 <li>Some weak geometric inequalities for the Riesz potential. <b>Eurasian Mathematical Journal</b>, 11(3), 42–50.</li>
-<li>Blow-up of Solutions of Nonlinear Heat Equation with Hypoelliptic Operators on Graded Lie Groups. <b>Complex Anal. Oper. Theory</b>, 13(7), 3347–3357. <span class="kk" lang="kk">(бірлескен авторлар: B. Bekbolat, N. Tokmagambetov)</span><span class="en" lang="en">(with B. Bekbolat, N. Tokmagambetov)</span></li>
-<li>Hardy-Littlewood-Sobolev and Stein-Weiss inequalities on homogeneous Lie groups. <b>Integral Transforms and Special Functions</b>, 30, 643–655, 2019. <span class="kk" lang="kk">(бірлескен авторлар: M. Ruzhansky, D. Suragan)</span><span class="en" lang="en">(with M. Ruzhansky, D. Suragan)</span></li>
-<li>Clarkson inequalities on <i>L<sup>p</sup></i>(<i>Ĝ</i>) space associated with compact Lie group. <b>Journal of Pseudo-Differential Operators and Applications</b>, 9(2), 443–450, 2018. <span class="kk" lang="kk">(бірлескен авторлар: M. Akhymbek, K. Tulenov)</span><span class="en" lang="en">(with M. Akhymbek, K. Tulenov)</span></li>
-<li>Isoperimetric Inequalities for the Cauchy-Dirichlet Heat Operator. <b>Filomat</b>, 32(3), 885–892, 2018. <span class="kk" lang="kk">(бірлескен авторлар: T. Kal’menov, D. Suragan)</span><span class="en" lang="en">(with T. Kal’menov, D. Suragan)</span></li>
-<li>Isoperimetric Inequalities for the Heat Potential Operator. <b>Filomat</b>, 32(3), 903–910, 2018. <span class="kk" lang="kk">(бірлескен авторлар: T. Kal’menov, D. Suragan)</span><span class="en" lang="en">(with T. Kal’menov, D. Suragan)</span></li>
-<li>Some spectral geometry inequalities for generalized heat potential operators. <b>Complex Anal. Oper. Theory</b>, 11(6), 1371–1385, 2017. <span class="kk" lang="kk">(бірлескен авторлар: D. Suragan)</span><span class="en" lang="en">(with D. Suragan)</span></li>
-<li>On Isoperimetric Inequalities for the Cauchy-Robin Heat Operator. <b>Mathematical Modelling of Natural Phenomena</b>, 12(3), 114–118, 2017. <span class="kk" lang="kk">(бірлескен авторлар: Sadybekov, D. Suragan)</span><span class="en" lang="en">(with Sadybekov, D. Suragan)</span></li>
+<li>Blow-up of Solutions of Nonlinear Heat Equation with Hypoelliptic Operators on Graded Lie Groups. <b>Complex Anal. Oper. Theory</b>, 13(7), 3347–3357. (with B. Bekbolat, N. Tokmagambetov)</li>
+<li>Hardy-Littlewood-Sobolev and Stein-Weiss inequalities on homogeneous Lie groups. <b>Integral Transforms and Special Functions</b>, 30, 643–655, 2019. (with M. Ruzhansky, D. Suragan)</li>
+<li>Clarkson inequalities on <i>L<sup>p</sup></i>(<i>Ĝ</i>) space associated with compact Lie group. <b>Journal of Pseudo-Differential Operators and Applications</b>, 9(2), 443–450, 2018. (with M. Akhymbek, K. Tulenov)</li>
+<li>Isoperimetric Inequalities for the Cauchy-Dirichlet Heat Operator. <b>Filomat</b>, 32(3), 885–892, 2018. (with T. Kal’menov, D. Suragan)</li>
+<li>Isoperimetric Inequalities for the Heat Potential Operator. <b>Filomat</b>, 32(3), 903–910, 2018. (with T. Kal’menov, D. Suragan)</li>
+<li>Some spectral geometry inequalities for generalized heat potential operators. <b>Complex Anal. Oper. Theory</b>, 11(6), 1371–1385, 2017. (with D. Suragan)</li>
+<li>On Isoperimetric Inequalities for the Cauchy-Robin Heat Operator. <b>Mathematical Modelling of Natural Phenomena</b>, 12(3), 114–118, 2017. (with Sadybekov, D. Suragan)</li>
 </ol>
 </section>
 <section>
-<h2 class="kk" lang="kk">Хирш индексі</h2><h2 class="en" lang="en">H-index</h2>
-<p class="kk" lang="kk">Web of Science: 8, Scopus: 8 (04.08.2026 жағдай бойынша)</p><p class="en" lang="en">Web of Science: 8, Scopus: 8 (as of 04.08.2026)</p>
+<h2>H-index</h2>
+<p>Web of Science: 8, Scopus: 8 (as of 04.08.2026)</p>
 </section>
 </div>
 </main>
 </div>
 <script>
-// Адрес: #язык-вкладка, например #en-publications
-const root=document.documentElement,buttons=document.querySelectorAll('[data-set]');
 const tabs=document.querySelectorAll('[data-tab]'),panels=document.querySelectorAll('[data-panel]');
-const names=[...tabs].map(a=>a.dataset.tab);
-let lang='en',tab='home';
+const name=document.querySelector('h1').textContent;
 function show(){
-  const [l,t]=location.hash.slice(1).split('-');
-  lang=l==='kk'?'kk':'en';
-  tab=names.includes(t)?t:'home';
-  root.dataset.lang=root.lang=lang;
-  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===lang));
-  tabs.forEach(a=>{
-    a.href='#'+lang+'-'+a.dataset.tab;
-    a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  });
-  panels.forEach(p=>p.hidden=p.dataset.panel!==tab);
-  const name=document.querySelector('h1.'+lang).textContent;
-  document.title=tab==='home'?name:document.querySelector('[data-tab='+tab+'] .'+lang).textContent+' | '+name;
+  // Older links such as #en-publications keep working
+  const t=location.hash.slice(1).split('-').pop();
+  const current=[...tabs].find(a=>a.dataset.tab===t)||tabs[0];
+  tabs.forEach(a=>a===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  panels.forEach(p=>p.hidden=p.dataset.panel!==current.dataset.tab);
+  document.title=current===tabs[0]?name:current.textContent+' | '+name;
 }
-buttons.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.set+'-'+tab);show()});
 addEventListener('hashchange',show);
 show();
 </script>
