@@ -40,8 +40,9 @@ math[display=block]{margin:14px 0;padding:12px;background:var(--panel);font-size
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{font:inherit;font-size:16px;padding:6px 14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:5px;cursor:pointer}
 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-#replay{margin-left:auto}
-#simtext{min-height:1.6em;font-weight:600}
+.play{margin-left:auto}
+.ctrl input{accent-color:var(--accent);width:150px}
+.result{min-height:1.6em;font-weight:600;font-variant-numeric:tabular-nums}
 figcaption{font-size:15px;color:var(--muted)}
 .pubs li:target{background:var(--panel);outline:6px solid var(--panel)}
 @media (max-width:480px){.banner h1{font-size:32px}math[display=block]{font-size:16px}}
@@ -104,6 +105,12 @@ figcaption{font-size:15px;color:var(--muted)}
 <p>Hardy and Sobolev inequalities control the size of a function by the size of its derivatives; Stein–Weiss inequalities do the same job for fractional integrals. I study them on homogeneous Lie groups and metric measure spaces, where the geometry is no longer Euclidean. The classical Hardy inequality, for 1 &lt; <i>p</i> &lt; <i>n</i>, reads:</p>
 <math display="block"><mrow><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><mfrac><msup><mrow><mo>|</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><msup><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mi>p</mi></msup></mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mo>≤</mo><msup><mrow><mo>(</mo><mfrac><mi>p</mi><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mo>)</mo></mrow><mi>p</mi></msup><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><msup><mrow><mo>|</mo><mo>∇</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><mrow><mi>d</mi><mi>x</mi></mrow></mrow></math>
 <p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-7">[7]</a>, <a href="#pub-13">[13]</a>, <a href="#pub-14">[14]</a>, <a href="#pub-16">[16]</a></p>
+<figure class="demo" data-demo="hardy">
+<div class="ctrl"><label for="hardy-range">Distance from critical, ε</label><input type="range" id="hardy-range" min="0.03" max="0.93" step="0.01" value="0.93"><button type="button" class="play">Play</button></div>
+<canvas id="hardy-canvas" role="img" aria-label="Test function for the Hardy inequality and a bar showing how close the ratio is to the best constant 4"></canvas>
+<p id="hardy-text" class="result"></p>
+<figcaption>How sharp is the constant? The bar shows ∫|<i>f</i>|²/|<i>x</i>|² divided by ∫|∇<i>f</i>|² in ℝ³ with <i>p</i> = 2. As <i>f</i> approaches the critical function, the ratio tends to 4 but never reaches it.</figcaption>
+</figure>
 </article>
 <article class="topic">
 <h3>Blow-up and the Fujita exponent</h3>
@@ -111,10 +118,10 @@ figcaption{font-size:15px;color:var(--muted)}
 <math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><mi>Δ</mi><mi>u</mi><mo>=</mo><msup><mi>u</mi><mi>p</mi></msup><mo>,</mo><mspace width="1.5em"/><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mi>n</mi></mfrac></mrow></math>
 <p>For 1 &lt; <i>p</i> ≤ <math><msub><mi>p</mi><mi>F</mi></msub></math> every positive solution becomes infinite in finite time. Above <math><msub><mi>p</mi><mi>F</mi></msub></math>, small initial data give solutions that exist forever. I study this threshold beyond the Euclidean case, for example for Hörmander vector fields and the Dunkl heat equation.</p>
 <p class="papers">Papers: <a href="#pub-2">[2]</a>, <a href="#pub-4">[4]</a>, <a href="#pub-18">[18]</a>, <a href="#pub-27">[27]</a>, <a href="#pub-31">[31]</a></p>
-<figure class="demo">
-<div class="ctrl"><span>Source term:</span><button type="button" data-p="2" aria-pressed="true"><i>u</i><sup>2</sup></button><button type="button" data-p="4" aria-pressed="false"><i>u</i><sup>4</sup></button><button type="button" id="replay">Replay</button></div>
-<canvas id="sim" role="img" aria-label="Simulation of the nonlinear heat equation: with source u squared the solution blows up, with source u to the fourth power it decays"></canvas>
-<p id="simtext" aria-live="polite"></p>
+<figure class="demo" data-demo="heat">
+<div class="ctrl"><span>Source term:</span><button type="button" data-p="2" aria-pressed="true"><i>u</i><sup>2</sup></button><button type="button" data-p="4" aria-pressed="false"><i>u</i><sup>4</sup></button><button type="button" class="play">Play</button></div>
+<canvas id="heat-canvas" role="img" aria-label="Simulation of the nonlinear heat equation: with source u squared the solution blows up, with source u to the fourth power it decays"></canvas>
+<p id="heat-text" class="result"></p>
 <figcaption>Numerical solution in dimension <i>n</i> = 1, where <math><msub><mi>p</mi><mi>F</mi></msub></math> = 3. Both cases start from the same initial data (dashed).</figcaption>
 </figure>
 </article>
@@ -122,16 +129,34 @@ figcaption{font-size:15px;color:var(--muted)}
 <h3>Entropy and logarithmic inequalities</h3>
 <p>Logarithmic Sobolev, Hardy–Rellich and Shannon inequalities bound the entropy of a function. They are connected with the uncertainty principle: a signal cannot be sharply localised in time and in frequency at once.</p>
 <p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-8">[8]</a>, <a href="#pub-11">[11]</a></p>
+<figure class="demo" data-demo="shannon">
+<div class="ctrl"><span>Signal:</span><button type="button" data-shape="one" aria-pressed="true">One pulse</button><button type="button" data-shape="two" aria-pressed="false">Two pulses</button><label for="shannon-range">Width</label><input type="range" id="shannon-range" min="0.3" max="1.4" step="0.01" value="0.3"><button type="button" class="play">Play</button></div>
+<canvas id="shannon-canvas" role="img" aria-label="Energy density of a signal in time and in frequency; when one becomes narrow the other becomes wide"></canvas>
+<p id="shannon-text" class="result"></p>
+<figcaption>Make the signal short in time and it spreads out in frequency. The sum of the two entropies is never below 1 − ln 2 ≈ 0.31; a single Gaussian pulse attains this bound. Curves show the square root of the density.</figcaption>
+</figure>
 </article>
 <article class="topic">
 <h3>Fractional differential equations</h3>
 <p>Fractional derivatives describe processes with memory and anomalous diffusion. One of my tools here is the Lyapunov-type inequality, which gives a necessary condition for a boundary value problem to have a nontrivial solution. In the classical case, if <i>u</i>″ + <i>q</i><i>u</i> = 0 has a nontrivial solution with <i>u</i>(<i>a</i>) = <i>u</i>(<i>b</i>) = 0, then</p>
 <math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><mrow><mi>d</mi><mi>x</mi></mrow><mo>&gt;</mo><mfrac><mn>4</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>
 <p class="papers">Papers: <a href="#pub-6">[6]</a>, <a href="#pub-12">[12]</a>, <a href="#pub-17">[17]</a>, <a href="#pub-21">[21]</a>, <a href="#pub-23">[23]</a></p>
+<figure class="demo" data-demo="memory">
+<div class="ctrl"><label for="memory-range">Memory order α</label><input type="range" id="memory-range" min="0.2" max="1" step="0.01" value="0.5"><button type="button" class="play">Play</button></div>
+<canvas id="memory-canvas" role="img" aria-label="Decay with memory compared with exponential decay"></canvas>
+<p id="memory-text" class="result"></p>
+<figcaption>Relaxation with memory: the fractional equation <i>D<sup>α</sup>u</i> = −<i>u</i> with <i>u</i>(0) = 1. For <i>α</i> &lt; 1 the solution, a Mittag-Leffler function, has a slow power-law tail.</figcaption>
+</figure>
 </article>
 <article class="topic">
 <h3>Optimization theory for neural networks</h3>
 <p>I am interested in when and how fast training algorithms converge. Functional inequalities enter naturally: for example, a logarithmic Sobolev inequality gives exponential convergence of Langevin dynamics, a continuous model of noisy gradient descent.</p>
+<figure class="demo" data-demo="net">
+<div class="ctrl"><span>Learning rate:</span><button type="button" data-rate="0.1" aria-pressed="true">0.1</button><button type="button" data-rate="0.005" aria-pressed="false">0.005</button><button type="button" data-rate="0.25" aria-pressed="false">0.25</button><button type="button" class="play">Play</button></div>
+<canvas id="net-canvas" role="img" aria-label="A small neural network being trained by gradient descent, with its error curve"></canvas>
+<p id="net-text" class="result"></p>
+<figcaption>A real network with 12 hidden units, trained in your browser by gradient descent for up to 3000 steps. The learning rate decides whether training is fast, slow or unstable.</figcaption>
+</figure>
 </article>
 </section>
 <section>
@@ -241,15 +266,63 @@ function show(){
   panels.forEach(p=>p.hidden=p.dataset.panel!==current.dataset.tab);
   document.title=current===tabs[0]?name:current.textContent+' | '+name;
   if(paper)paper.scrollIntoView({block:'center'});
-  if(current.dataset.tab==='research')play();else cancelAnimationFrame(timer);
 }
 
-// Demo: u_t = u_xx + u^p on [-20,20], explicit finite differences
-const canvas=document.getElementById('sim'),text=document.getElementById('simtext'),powers=document.querySelectorAll('[data-p]');
-const N=401,dx=40/(N-1),dt=0.004,T=20,TOP=3;
-let power=2,timer=0,last=null;
+// ---- Interactive demos ----
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const timers={};
+// Runs step(k) for k from 0 to 1 over ms milliseconds, then done()
+function animate(id,ms,step,done){
+  cancelAnimationFrame(timers[id]);
+  if(still){step(1);if(done)done();return}
+  const start=performance.now();
+  (function tick(now){
+    const k=Math.min(1,Math.max(0,(now-start)/ms));
+    step(k);
+    if(k<1)timers[id]=requestAnimationFrame(tick);else if(done)done();
+  })(start);
+}
+const stop=id=>cancelAnimationFrame(timers[id]);
+// Prepares a sharp canvas; returns null while its tab is hidden
+function pen(id){
+  const cv=$(id+'-canvas'),w=cv.clientWidth,h=cv.clientHeight,s=devicePixelRatio||1;
+  if(!w)return null;
+  cv.width=w*s;cv.height=h*s;
+  const c=cv.getContext('2d'),css=getComputedStyle(root);
+  c.scale(s,s);c.font='13px system-ui,sans-serif';
+  const col=n=>css.getPropertyValue('--'+n);
+  return{c,w,h,col,
+    line(pts,color,width=2.5,dash=[]){c.strokeStyle=col(color);c.lineWidth=width;c.setLineDash(dash);c.beginPath();pts.forEach(p=>c.lineTo(p[0],p[1]));c.stroke();c.setLineDash([])},
+    label(t,x,y,color='muted',align='left'){c.fillStyle=col(color);c.textAlign=align;c.fillText(t,x,y)}};
+}
+const range=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+
+// 1. Hardy inequality in R^3, p = 2. Test functions f = r^(-1/2+e) for r < 1 and r^(-1/2-e) for r > 1.
+// Direct integration gives the ratio 4/(1+4e^2), so the best constant 4 is approached but not reached.
+const hardyRatio=e=>4/(1+4*e*e);
+function hardy(){
+  const e=+$('hardy-range').value,q=hardyRatio(e),p=pen('hardy');
+  $('hardy-text').textContent='Ratio = '+q.toFixed(3)+', best constant = 4';
+  if(!p)return;
+  const base=p.h-70,X=r=>r/4*p.w,Y=v=>base-v/3*(base-10);
+  p.line([[0,base],[p.w,base]],'line',1);
+  const curve=e=>range(400,k=>{const r=.004+4*k;return[X(r),Math.max(-10,Y(r<1?r**(e-.5):r**(-.5-e)))]});
+  p.line(curve(0),'muted',1.5,[5,5]);p.line(curve(e),'accent');
+  p.label('|x|',p.w,base+16,'muted','right');p.label('dashed: critical function |x|^(−1/2)',p.w,20,'muted','right');
+  const c=p.c,y=p.h-32,W=p.w-2;
+  c.fillStyle=p.col('panel');c.fillRect(0,y,W,14);c.fillStyle=p.col('accent');c.fillRect(0,y,W*q/4,14);
+  p.line([[W,y-5],[W,y+19]],'red',3);
+  p.label('0',0,p.h-3);p.label('4',W,p.h-3,'red','right');
+}
+$('hardy-range').oninput=()=>{stop('hardy');hardy()};
+const playHardy=()=>animate('hardy',4000,k=>{$('hardy-range').value=.9*(1-k)**2+.03;hardy()});
+
+// 2. Heat equation u_t = u_xx + u^p on [-20,20], explicit finite differences
+const N=401,dx=40/(N-1),dt=.004,T=20;
+let power=2,frame=0;
 function solve(p){
-  let u=Float64Array.from({length:N},(_,i)=>0.8*Math.exp(-((i*dx-20)**2)/2)),v=new Float64Array(N);
+  let u=Float64Array.from({length:N},(_,i)=>.8*Math.exp(-((i*dx-20)**2)/2)),v=new Float64Array(N);
   const frames=[u.slice()];
   for(let k=1;k*dt<=T;k++){
     let max=0;
@@ -260,33 +333,135 @@ function solve(p){
   }
   return{frames,blow:0};
 }
-const runs={2:solve(2),4:solve(4)};
-function draw(u){
-  last=u;
-  const w=canvas.clientWidth,H=canvas.clientHeight,s=devicePixelRatio||1,c=canvas.getContext('2d'),css=getComputedStyle(root);
-  if(!w)return;
-  canvas.width=w*s;canvas.height=H*s;c.scale(s,s);
-  const y=z=>H-8-(H-16)*z/TOP,col=n=>css.getPropertyValue(n);
-  c.strokeStyle=col('--line');c.beginPath();c.moveTo(0,y(0));c.lineTo(w,y(0));c.stroke();
-  const line=(a,color,width,dash)=>{c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();for(let i=100;i<=300;i++)c.lineTo((i-100)/200*w,Math.max(-20,y(a[i])));c.stroke()};
-  line(runs[power].frames[0],col('--muted'),1.5,[5,5]);
-  line(u,col(power===2?'--red':'--accent'),3,[]);
+const runs={};
+const run=()=>runs[power]||(runs[power]=solve(power));
+function heat(){
+  const p=pen('heat');if(!p)return;
+  const {frames}=run(),Y=v=>p.h-8-(p.h-16)*v/3;
+  p.line([[0,Y(0)],[p.w,Y(0)]],'line',1);
+  const pts=a=>range(200,k=>[k*p.w,Math.max(-20,Y(a[100+Math.round(200*k)]))]);
+  p.line(pts(frames[0]),'muted',1.5,[5,5]);
+  p.line(pts(frames[frame]),power===2?'red':'accent',3);
 }
-function play(){
-  cancelAnimationFrame(timer);
-  const {frames,blow}=runs[power];
-  const end=()=>text.textContent=blow?'Blow-up at t ≈ '+blow.toFixed(1)+': the source wins.':'No blow-up: diffusion wins and the solution decays.';
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(frames[frames.length-1]);end();return}
-  const start=performance.now();
-  (function step(now){
-    const k=Math.min(frames.length-1,Math.max(0,Math.floor((now-start)/16)));
-    draw(frames[k]);
-    if(k<frames.length-1){text.textContent='t = '+(k*10*dt).toFixed(1);timer=requestAnimationFrame(step)}else end();
-  })(start);
+function playHeat(){
+  const {frames,blow}=run(),n=frames.length-1;
+  animate('heat',n*16,k=>{frame=Math.round(k*n);$('heat-text').textContent='t = '+(frame*10*dt).toFixed(1);heat()},
+    ()=>$('heat-text').textContent=blow?'Blow-up at t ≈ '+blow.toFixed(1)+': the source wins.':'No blow-up: diffusion wins and the solution decays.');
 }
-powers.forEach(b=>b.onclick=()=>{power=+b.dataset.p;powers.forEach(x=>x.setAttribute('aria-pressed',x===b));play()});
-document.getElementById('replay').onclick=play;
-addEventListener('resize',()=>last&&draw(last));
+
+// 3. Entropic uncertainty: H(|f|^2) + H(|f^|^2) >= 1 - ln 2 (Hirschman, Beckner)
+let shape='one';
+function densities(s){
+  // Pulse exp(-t^2/(4s^2)); "two" is a sum of two such pulses centred at -3s and 3s
+  const a=3*s,g=t=>Math.exp(-t*t/(4*s*s)),G=x=>Math.exp(-((2*Math.PI*s*x)**2));
+  return shape==='one'?[t=>g(t)**2,x=>G(x)**2]:[t=>(g(t-a)+g(t+a))**2,x=>(G(x)*Math.cos(2*Math.PI*a*x))**2];
+}
+function entropy(d,L){
+  const n=4000,h=2*L/n;let m=0,e=0;
+  for(let i=0;i<=n;i++)m+=d(-L+i*h)*h;
+  for(let i=0;i<=n;i++){const v=d(-L+i*h)/m;if(v>1e-300)e-=v*Math.log(v)*h}
+  return[e,m];
+}
+function shannon(){
+  const s=+$('shannon-range').value,[d,D]=densities(s),[h1,m1]=entropy(d,14*s),[h2,m2]=entropy(D,1.2/s),p=pen('shannon');
+  $('shannon-text').textContent='Entropy: time '+h1.toFixed(2)+' + frequency '+h2.toFixed(2).replace('-','−')+' = '+(h1+h2).toFixed(2)+' ≥ 0.31';
+  if(!p)return;
+  const half=p.w/2-12,base=p.h-24;
+  [[d,m1,0,'accent','time',5],[D,m2,p.w/2+12,'red','frequency',.9]].forEach(([f,m,x0,color,name,L])=>{
+    const top=color==='accent'?1.4:14.5;
+    p.line([[x0,base],[x0+half,base]],'line',1);
+    p.line(range(800,k=>[x0+k*half,base-Math.min(1.05,Math.sqrt(f((2*k-1)*L)/m/top))*(base-30)]),color);
+    p.label(name,x0+half/2,p.h-6,'muted','center');
+  });
+}
+$('shannon-range').oninput=()=>{stop('shannon');shannon()};
+const playShannon=()=>animate('shannon',5000,k=>{$('shannon-range').value=.3+1.1*Math.sin(Math.PI*k)**2;shannon()});
+
+// 4. Fractional relaxation D^a u = -u, u(0) = 1. The solution is the Mittag-Leffler function E_a(-t^a),
+// computed from its integral representation with r = exp(s).
+function relax(a,t){
+  if(t===0)return 1;
+  if(a>.999)return Math.exp(-t);
+  const cos=Math.cos(Math.PI*a),h=Math.min(.05,.6*(1-a));let sum=0;
+  for(let s=-16/a;s<16/a;s+=h){const r=Math.exp(s);if(r*t>40)break;const q=r**a;sum+=q*Math.exp(-r*t)/(q*q+2*q*cos+1)}
+  return Math.sin(Math.PI*a)/Math.PI*sum*h;
+}
+let memo={a:0},upto=1;
+function memory(){
+  const a=+$('memory-range').value;
+  if(memo.a!==a)memo={a,u:range(160,k=>relax(a,10*k))};
+  const end=memo.u[160];
+  $('memory-text').textContent='Order α = '+a.toFixed(2)+'. At t = 10: '+(end*100).toFixed(end<.01?3:1)+'% left; without memory: 0.005%';
+  const p=pen('memory');if(!p)return;
+  const base=p.h-24,Y=v=>base-v*(base-14),n=Math.max(1,Math.round(160*upto));
+  p.line([[0,base],[p.w,base]],'line',1);
+  p.line(range(160,k=>[k*p.w,Y(Math.exp(-10*k))]).slice(0,n+1),'muted',1.5,[5,5]);
+  const pts=memo.u.slice(0,n+1).map((v,i)=>[i/160*p.w,Y(v)]);
+  p.line(pts,'accent',3);
+  const q=pts[n];p.c.fillStyle=p.col('accent');p.c.beginPath();p.c.arc(Math.min(q[0],p.w-5),q[1],5,0,7);p.c.fill();
+  p.label('time',p.w/2,p.h-6,'muted','center');p.label('t = 10',p.w,p.h-6,'muted','right');
+  p.label('dashed: exponential decay, α = 1',p.w,22,'muted','right');
+}
+$('memory-range').oninput=()=>{stop('memory');upto=1;memory()};
+const playMemory=()=>animate('memory',4000,k=>{upto=k;memory()});
+
+// 5. Full-batch gradient descent for a network with one hidden layer of 12 tanh units
+const H=12,xs=range(40,k=>2*k-1),target=x=>.8*Math.sin(3*x)+.3*Math.cos(7*x);
+let rate=.1,training=null,epoch=0;
+function train(lr,every=10){
+  let seed=7;const rnd=()=>{seed=seed*16807%2147483647;return 2*seed/2147483647-1};
+  const a=range(H-1,()=>4*rnd()),b=range(H-1,()=>3*rnd()),w=range(H-1,()=>.5*rnd());let c=0;
+  const loss=[],fits=[],out=x=>a.reduce((s,_,j)=>s+w[j]*Math.tanh(a[j]*x+b[j]),c);
+  for(let k=0;k<=3000;k++){
+    const ga=Array(H).fill(0),gb=Array(H).fill(0),gw=Array(H).fill(0);let gc=0,L=0;
+    for(const x of xs){
+      const e=out(x)-target(x),g=2*e/xs.length;L+=e*e/xs.length;gc+=g;
+      for(let j=0;j<H;j++){const z=Math.tanh(a[j]*x+b[j]),q=g*w[j]*(1-z*z);gw[j]+=g*z;ga[j]+=q*x;gb[j]+=q}
+    }
+    if(k%every===0){loss.push(L);fits.push(xs.map(out))}
+    if(!(L<1e3))return every===1?{loss,fits,every,bad:true}:train(lr,1);
+    for(let j=0;j<H;j++){a[j]-=lr*ga[j];b[j]-=lr*gb[j];w[j]-=lr*gw[j]}
+    c-=lr*gc;
+  }
+  return{loss,fits,every};
+}
+const nets={};
+function net(){
+  const p=pen('net');if(!p||!training)return;
+  const half=p.w/2-12,base=p.h-24,x1=p.w/2+12,mid=base/2+8,Y=v=>Math.max(-20,Math.min(p.h+20,mid-v*base*.38));
+  p.line(range(100,k=>[k*half,Y(target(2*k-1))]),'muted',1.5,[5,5]);
+  p.c.save();p.c.beginPath();p.c.rect(0,0,half,base);p.c.clip();
+  p.line(training.fits[epoch].map((v,i)=>[i/40*half,Y(v)]),'accent',3);p.c.restore();
+  const l=v=>14+(1-Math.log10(Math.min(10,Math.max(1e-4,v))))/5*(base-14);
+  p.line([[x1,base],[x1+half,base]],'line',1);
+  p.line(training.loss.slice(0,epoch+1).map((v,i)=>[x1+i/(training.loss.length-1)*half,l(v)]),'red',2.5);
+  p.label('fit (target dashed)',half/2,p.h-6,'muted','center');
+  p.label('error, log scale',x1+half/2,p.h-6,'muted','center');
+}
+function playNet(){
+  training=nets[rate]||(nets[rate]=train(rate));
+  const n=training.loss.length-1;
+  animate('net',training.bad?2500:5000,k=>{epoch=Math.round(k*n);$('net-text').textContent='Step '+epoch*training.every+', error '+(+training.loss[epoch].toPrecision(2));net()},
+    ()=>{if(training.bad)$('net-text').textContent='Diverged after '+n+' steps: the learning rate is too large.'});
+}
+
+// Shared wiring
+const demos={hardy:[playHardy,hardy],heat:[playHeat,heat],shannon:[playShannon,shannon],memory:[playMemory,memory],net:[playNet,net]};
+function choose(attr,set){
+  const all=document.querySelectorAll('['+attr+']');
+  all.forEach(b=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.getAttribute(attr))});
+}
+choose('data-p',v=>{power=+v;frame=0;playHeat()});
+choose('data-shape',v=>{shape=v;stop('shannon');shannon()});
+choose('data-rate',v=>{rate=+v;playNet()});
+const seen=new IntersectionObserver(list=>list.forEach(e=>{
+  if(e.isIntersecting){seen.unobserve(e.target);demos[e.target.dataset.demo][0]()}
+}),{threshold:.5});
+document.querySelectorAll('[data-demo]').forEach(f=>{
+  seen.observe(f);
+  f.querySelector('.play').onclick=demos[f.dataset.demo][0];
+});
+addEventListener('resize',()=>Object.values(demos).forEach(d=>d[1]()));
 addEventListener('hashchange',show);
 show();
 </script>
