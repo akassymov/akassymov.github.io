@@ -34,7 +34,8 @@ a{color:var(--accent)}
 .topic{margin:0 0 36px}
 h3{font-size:20px;line-height:1.3;margin:0 0 8px}
 math[display=block]{margin:14px 0;padding:12px;background:var(--panel);font-size:19px;color:var(--head);overflow-x:auto}
-.use{border-left:3px solid var(--accent);padding-left:12px}
+.use{border-left:3px solid var(--accent);padding-left:12px;margin:0 0 12px}
+.use p{margin:0 0 4px}
 .papers{color:var(--muted);font-size:16px}
 .demo{margin:20px 0 0;padding:16px;border:1px solid var(--line);border-radius:6px}
 .demo canvas{display:block;width:100%;height:260px;margin:12px 0}
@@ -105,7 +106,9 @@ figcaption{font-size:15px;color:var(--muted)}
 <h3>Functional inequalities on Lie groups</h3>
 <p>Hardy and Sobolev inequalities control the size of a function by the size of its derivatives; Stein–Weiss inequalities do the same job for fractional integrals. I study them on homogeneous Lie groups and metric measure spaces, where the geometry is no longer Euclidean. The classical Hardy inequality, for 1 &lt; <i>p</i> &lt; <i>n</i>, reads:</p>
 <math display="block"><mrow><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><mfrac><msup><mrow><mo>|</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><msup><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mi>p</mi></msup></mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mo>≤</mo><msup><mrow><mo>(</mo><mfrac><mi>p</mi><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mo>)</mo></mrow><mi>p</mi></msup><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><msup><mrow><mo>|</mo><mo>∇</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><mrow><mi>d</mi><mi>x</mi></mrow></mrow></math>
-<p class="use"><b>Where it can be used:</b> Lie groups describe rotations tracked by wearable sensors, the directions of retinal vessels and brain fibres, and models of the visual cortex.</p>
+<div class="use"><p><b>Where it can be used</b></p>
+<p><b>In healthcare:</b> rotations tracked by wearable sensors, the directions of retinal vessels and brain fibres, and models of the visual cortex.</p>
+<p><b>In AI:</b> equivariant neural networks, which build symmetries such as rotations into the model through Lie groups.</p></div>
 <p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-7">[7]</a>, <a href="#pub-13">[13]</a>, <a href="#pub-14">[14]</a>, <a href="#pub-16">[16]</a></p>
 <figure class="demo" data-demo="hardy">
 <div class="ctrl"><label for="hardy-range">Distance from critical, ε</label><input type="range" id="hardy-range" min="0.03" max="0.93" step="0.01" value="0.93"><button type="button" class="play">Play</button></div>
@@ -119,7 +122,9 @@ figcaption{font-size:15px;color:var(--muted)}
 <p>In a nonlinear heat equation, diffusion spreads the solution out while the source term makes it grow. The Fujita exponent <math><msub><mi>p</mi><mi>F</mi></msub></math> decides which one wins:</p>
 <math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><mi>Δ</mi><mi>u</mi><mo>=</mo><msup><mi>u</mi><mi>p</mi></msup><mo>,</mo><mspace width="1.5em"/><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mi>n</mi></mfrac></mrow></math>
 <p>For 1 &lt; <i>p</i> ≤ <math><msub><mi>p</mi><mi>F</mi></msub></math> every positive solution becomes infinite in finite time. Above <math><msub><mi>p</mi><mi>F</mi></msub></math>, small initial data give solutions that exist forever. I study this threshold beyond the Euclidean case, for example for Hörmander vector fields and the Dunkl heat equation.</p>
-<p class="use"><b>Where it can be used:</b> models of tumour growth and epidemics, where a threshold separates controlled growth from explosion.</p>
+<div class="use"><p><b>Where it can be used</b></p>
+<p><b>In healthcare:</b> models of tumour growth and epidemics, where a threshold separates controlled growth from explosion.</p>
+<p><b>In AI:</b> neural differential equations, where one needs conditions that keep the solution from blowing up in finite time.</p></div>
 <p class="papers">Papers: <a href="#pub-2">[2]</a>, <a href="#pub-4">[4]</a>, <a href="#pub-18">[18]</a>, <a href="#pub-27">[27]</a>, <a href="#pub-31">[31]</a></p>
 <figure class="demo" data-demo="heat">
 <div class="ctrl"><span>Source term:</span><button type="button" data-p="2" aria-pressed="true"><i>u</i><sup>2</sup></button><button type="button" data-p="4" aria-pressed="false"><i>u</i><sup>4</sup></button><button type="button" class="play">Play</button></div>
@@ -131,7 +136,9 @@ figcaption{font-size:15px;color:var(--muted)}
 <article class="topic">
 <h3>Entropy and logarithmic inequalities</h3>
 <p>Logarithmic Sobolev, Hardy–Rellich and Shannon inequalities bound the entropy of a function. They are connected with the uncertainty principle: a signal cannot be sharply localised in time and in frequency at once.</p>
-<p class="use"><b>Where it can be used:</b> analysis of brain and heart signals (EEG, ECG), where entropy measures serve as features.</p>
+<div class="use"><p><b>Where it can be used</b></p>
+<p><b>In healthcare:</b> analysis of brain and heart signals (EEG, ECG), where entropy measures serve as features.</p>
+<p><b>In AI:</b> generative diffusion models and Langevin sampling, where logarithmic Sobolev inequalities give convergence rates.</p></div>
 <p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-8">[8]</a>, <a href="#pub-11">[11]</a></p>
 <figure class="demo" data-demo="shannon">
 <div class="ctrl"><span>Signal:</span><button type="button" data-shape="one" aria-pressed="true">One pulse</button><button type="button" data-shape="two" aria-pressed="false">Two pulses</button><label for="shannon-range">Width</label><input type="range" id="shannon-range" min="0.3" max="1.4" step="0.01" value="0.3"><button type="button" class="play">Play</button></div>
@@ -144,7 +151,9 @@ figcaption{font-size:15px;color:var(--muted)}
 <h3>Fractional differential equations</h3>
 <p>Fractional derivatives describe processes with memory and anomalous diffusion. One of my tools here is the Lyapunov-type inequality, which gives a necessary condition for a boundary value problem to have a nontrivial solution. In the classical case, if <i>u</i>″ + <i>q</i><i>u</i> = 0 has a nontrivial solution with <i>u</i>(<i>a</i>) = <i>u</i>(<i>b</i>) = 0, then</p>
 <math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><mrow><mi>d</mi><mi>x</mi></mrow><mo>&gt;</mo><mfrac><mn>4</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>
-<p class="use"><b>Where it can be used:</b> drug release from polymers, viscoelastic arteries, diffusion MRI and the electrical response of tissue.</p>
+<div class="use"><p><b>Where it can be used</b></p>
+<p><b>In healthcare:</b> drug release from polymers, viscoelastic arteries, diffusion MRI and the electrical response of tissue.</p>
+<p><b>In AI:</b> physics-informed neural networks for fractional equations, and models of time series with long memory.</p></div>
 <p class="papers">Papers: <a href="#pub-6">[6]</a>, <a href="#pub-12">[12]</a>, <a href="#pub-17">[17]</a>, <a href="#pub-21">[21]</a>, <a href="#pub-23">[23]</a></p>
 <figure class="demo" data-demo="memory">
 <div class="ctrl"><label for="memory-range">Memory order α</label><input type="range" id="memory-range" min="0.2" max="1" step="0.01" value="0.5"><button type="button" class="play">Play</button></div>
@@ -158,7 +167,9 @@ figcaption{font-size:15px;color:var(--muted)}
 <p>A drum has its own set of frequencies, given by the eigenvalues of the Laplacian, and they depend on its shape. The Rayleigh–Faber–Krahn inequality says that among all shapes Ω of the same area, the disc <i>B</i> has the lowest first eigenvalue:</p>
 <math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>)</mo><mo>≥</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>(</mo><mi>B</mi><mo>)</mo></mrow></math>
 <p>I study inequalities of this kind for heat operators, heat potentials, Riesz potentials and fractional elliptic problems.</p>
-<p class="use"><b>Where it can be used:</b> eigenvalues act as a fingerprint of an organ’s shape (“Shape-DNA”), for example to detect changes of the hippocampus in Alzheimer’s disease.</p>
+<div class="use"><p><b>Where it can be used</b></p>
+<p><b>In healthcare:</b> eigenvalues act as a fingerprint of an organ’s shape (“Shape-DNA”), for example to detect changes of the hippocampus in Alzheimer’s disease.</p>
+<p><b>In AI:</b> spectral clustering, dimension reduction and graph neural networks, which use eigenvalues and eigenvectors of a graph Laplacian.</p></div>
 <p class="papers">Papers: <a href="#pub-12">[12]</a>, <a href="#pub-30">[30]</a>, <a href="#pub-34">[34]</a>, <a href="#pub-35">[35]</a>, <a href="#pub-36">[36]</a>, <a href="#pub-37">[37]</a></p>
 <figure class="demo" data-demo="drum">
 <div class="ctrl"><label for="drum-range">Stretch</label><input type="range" id="drum-range" min="1" max="3" step="0.01" value="3"><button type="button" class="play">Play</button></div>
@@ -170,7 +181,9 @@ figcaption{font-size:15px;color:var(--muted)}
 <article class="topic">
 <h3>Optimization theory for neural networks</h3>
 <p>I am interested in when and how fast training algorithms converge. Functional inequalities enter naturally: for example, a logarithmic Sobolev inequality gives exponential convergence of Langevin dynamics, a continuous model of noisy gradient descent.</p>
-<p class="use"><b>Where it can be used:</b> AI-assisted diagnostics, for example small, fast networks that screen for Parkinson’s disease from handwriting.</p>
+<div class="use"><p><b>Where it can be used</b></p>
+<p><b>In healthcare:</b> small, fast networks that screen for Parkinson’s disease from handwriting.</p>
+<p><b>In AI:</b> choosing learning rates, making training stable and proving that it converges.</p></div>
 <figure class="demo" data-demo="net">
 <div class="ctrl"><span>Learning rate:</span><button type="button" data-rate="0.1" aria-pressed="true">0.1</button><button type="button" data-rate="0.005" aria-pressed="false">0.005</button><button type="button" data-rate="0.25" aria-pressed="false">0.25</button><button type="button" class="play">Play</button></div>
 <canvas id="net-canvas" role="img" aria-label="A small neural network being trained by gradient descent, with its error curve"></canvas>
@@ -178,7 +191,6 @@ figcaption{font-size:15px;color:var(--muted)}
 <figcaption>A real network with 12 hidden units, trained in your browser by gradient descent for up to 3000 steps. The learning rate decides whether training is fast, slow or unstable.</figcaption>
 </figure>
 </article>
-<p class="papers">Examples of applications follow M. Ruzhansky’s talk “Mathematical methods for healthcare and computation”, ICTH 2026, Almaty.</p>
 </section>
 <section>
 <h2>Grants and awards</h2>
