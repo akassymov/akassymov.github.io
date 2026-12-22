@@ -39,6 +39,10 @@ math[display=block]{margin:14px 0;padding:12px;background:var(--panel);font-size
 .papers{color:var(--muted);font-size:16px}
 .demo{margin:20px 0 0;padding:16px;border:1px solid var(--line);border-radius:6px}
 .demo canvas{display:block;width:100%;height:260px;margin:12px 0}
+.after{margin-top:28px}
+.pair{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.demo .pair canvas{flex:1 1 240px;width:auto;min-width:0;height:240px;margin:0}
+#plane-canvas{background:var(--panel);touch-action:none;cursor:crosshair}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{font:inherit;font-size:16px;padding:6px 14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:5px;cursor:pointer}
 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
@@ -54,7 +58,7 @@ figcaption{font-size:15px;color:var(--muted)}
 <header class="banner"><div class="inner">
 <h1>Aidyn Kassymov</h1>
 <p class="role">Senior Researcher, Ghent University, Ghent, Belgium<br>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</p>
-<p class="lead">Functional inequalities and partial differential equations, especially on Lie groups.</p>
+<p class="lead">Functional inequalities and partial differential equations, especially on Lie groups. Recently I have started working on optimization theory for neural networks.</p>
 </div></header>
 <div class="wrap">
 <main>
@@ -115,6 +119,15 @@ figcaption{font-size:15px;color:var(--muted)}
 <canvas id="hardy-canvas" role="img" aria-label="Test function for the Hardy inequality and a bar showing how close the ratio is to the best constant 4"></canvas>
 <p id="hardy-text" class="result"></p>
 <figcaption>How sharp is the constant? The bar shows ∫|<i>f</i>|²/|<i>x</i>|² divided by ∫|∇<i>f</i>|² in ℝ³ with <i>p</i> = 2. As <i>f</i> approaches the critical function, the ratio tends to 4 but never reaches it.</figcaption>
+</figure>
+<p class="after">The simplest non-commutative example is the <b>Heisenberg group</b>. In this three-dimensional space one can move freely in only two directions, <i>x</i> and <i>y</i>, and the height <i>t</i> then changes by itself:</p>
+<math display="block"><mrow><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mi>x</mi><mspace width="0.15em"/><mi>d</mi><mi>y</mi><mo>−</mo><mi>y</mi><mspace width="0.15em"/><mi>d</mi><mi>x</mi><mo>)</mo></mrow></math>
+<p>After a closed loop you are back over the starting point, but higher or lower by exactly the signed area of the loop. In inequalities on this group the dimension <i>n</i> = 3 is replaced by the homogeneous dimension <i>Q</i> = 4. See papers <a href="#pub-22">[22]</a> and <a href="#pub-25">[25]</a>.</p>
+<figure class="demo" data-demo="heis">
+<div class="ctrl"><span>Path:</span><button type="button" data-path="circle" aria-pressed="true">Circle</button><button type="button" data-path="eight" aria-pressed="false">Figure eight</button><button type="button" class="play">Play</button></div>
+<div class="pair"><canvas id="plane-canvas" role="img" aria-label="Plane where you can draw a path"></canvas><canvas id="lift-canvas" role="img" aria-label="The same path lifted to the Heisenberg group"></canvas></div>
+<p id="heis-text" class="result"></p>
+<figcaption>Draw your own path on the shaded panel with a mouse or finger. The red curve is its lift to the Heisenberg group; the dashed curve is its shadow on the plane.</figcaption>
 </figure>
 </article>
 <article class="topic">
@@ -180,7 +193,7 @@ figcaption{font-size:15px;color:var(--muted)}
 </article>
 <article class="topic">
 <h3>Optimization theory for neural networks</h3>
-<p>I am interested in when and how fast training algorithms converge. Functional inequalities enter naturally: for example, a logarithmic Sobolev inequality gives exponential convergence of Langevin dynamics, a continuous model of noisy gradient descent.</p>
+<p>I have recently started working in this direction. The main question is when and how fast training algorithms converge. Functional inequalities enter naturally: for example, a logarithmic Sobolev inequality gives exponential convergence of Langevin dynamics, a continuous model of noisy gradient descent.</p>
 <div class="use"><p><b>Where it can be used</b></p>
 <p><b>In healthcare:</b> small, fast networks that screen for Parkinson’s disease from handwriting.</p>
 <p><b>In AI:</b> choosing learning rates, making training stable and proving that it converges.</p></div>
@@ -502,13 +515,62 @@ function drum(){
 $('drum-range').oninput=()=>{stop('drum');clock=0;drum()};
 const playDrum=()=>animate('drum',8000,k=>{$('drum-range').value=3-2*Math.min(1,k*1.25);clock=5*k;drum()},()=>{clock=0;drum()});
 
+// 7. Horizontal lift to the Heisenberg group: dt = (x dy - y dx)/2, measured from the starting point
+const paths={circle:range(240,k=>[.9*Math.cos(2*Math.PI*k),.9*Math.sin(2*Math.PI*k)]),
+  eight:range(240,k=>[1.2*Math.sin(2*Math.PI*k),.9*Math.sin(4*Math.PI*k)])};
+let path=paths.circle,part=1,drawing=false;
+function lift(q){
+  let t=0;const [a,b]=q[0]||[0,0];
+  return q.map(([x,y],i)=>{if(i){const [u,v]=q[i-1];t+=((u-a)*(y-b)-(v-b)*(x-a))/2}return[x,y,t]});
+}
+function heis(){
+  const full=lift(path),pts=full.slice(0,1+Math.round(part*(full.length-1))),end=pts[pts.length-1]||[0,0,0];
+  const first=full[0]||[0,0],closed=pts.length>2&&Math.hypot(end[0]-first[0],end[1]-first[1])<1e-6;
+  const num=(Math.abs(end[2])<.005?0:end[2]).toFixed(2).replace('-','−');
+  $('heis-text').textContent='Height t = '+num+(closed?' = signed area of the loop':'');
+  const p=pen('plane'),q=pen('lift');if(!p||!q)return;
+  const s=Math.min(p.w,p.h)/3;
+  p.line([[0,p.h/2],[p.w,p.h/2]],'line',1);p.line([[p.w/2,0],[p.w/2,p.h]],'line',1);
+  const flat=pts.map(v=>[p.w/2+s*v[0],p.h/2-s*v[1]]);
+  if(closed){p.c.globalAlpha=.18;p.c.fillStyle=p.col('accent');p.c.beginPath();flat.forEach(v=>p.c.lineTo(v[0],v[1]));p.c.fill('evenodd');p.c.globalAlpha=1}
+  p.line(flat,'accent',3);
+  p.label('x',p.w-6,p.h/2-6,'muted','right');p.label('y',p.w/2+6,14);
+  const ts=full.map(v=>v[2]),lo=Math.min(0,...ts),hi=Math.max(0,...ts),kz=110/Math.max(1,hi-lo),k=Math.min(q.w,270)/4.2;
+  const base=q.h/2+(hi+lo)*kz/2,P=(x,y,t)=>[q.w/2+k*(.92*x-.39*y),base-k*.42*(.39*x+.92*y)-t*kz];
+  const e=1.35;q.line([P(-e,-e,0),P(e,-e,0),P(e,e,0),P(-e,e,0),P(-e,-e,0)],'line',1);
+  q.line(pts.map(v=>P(v[0],v[1],0)),'muted',1.5,[5,5]);
+  q.line(pts.map(v=>P(...v)),'red',3);
+  if(pts.length){
+    q.line([P(end[0],end[1],0),P(...end)],'accent',2);
+    const m=P(...end);q.c.fillStyle=q.col('red');q.c.beginPath();q.c.arc(m[0],m[1],5,0,7);q.c.fill();
+  }
+}
+const playHeis=()=>animate('heis',5000,k=>{part=k;heis()});
+{
+  const cv=$('plane-canvas');
+  const at=e=>{const b=cv.getBoundingClientRect(),s=Math.min(b.width,b.height)/3;return[(e.clientX-b.left-b.width/2)/s,(b.top+b.height/2-e.clientY)/s]};
+  cv.onpointerdown=e=>{
+    stop('heis');cv.setPointerCapture(e.pointerId);drawing=true;part=1;path=[at(e)];heis();
+    document.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-pressed',false));
+  };
+  cv.onpointermove=e=>{if(drawing){path.push(at(e));heis()}};
+  // A path that ends near its start is closed automatically
+  cv.onpointerup=cv.onpointercancel=()=>{
+    if(!drawing)return;drawing=false;
+    const a=path[0],b=path[path.length-1];
+    if(path.length>8&&Math.hypot(a[0]-b[0],a[1]-b[1])<.35)path.push([...a]);
+    heis();
+  };
+}
+
 // Shared wiring
-const demos={hardy:[playHardy,hardy],heat:[playHeat,heat],shannon:[playShannon,shannon],memory:[playMemory,memory],net:[playNet,net],drum:[playDrum,drum]};
+const demos={hardy:[playHardy,hardy],heat:[playHeat,heat],shannon:[playShannon,shannon],memory:[playMemory,memory],net:[playNet,net],drum:[playDrum,drum],heis:[playHeis,heis]};
 function choose(attr,set){
   const all=document.querySelectorAll('['+attr+']');
   all.forEach(b=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.getAttribute(attr))});
 }
 choose('data-p',v=>{power=+v;frame=0;playHeat()});
+choose('data-path',v=>{path=paths[v];playHeis()});
 choose('data-shape',v=>{shape=v;stop('shannon');shannon()});
 choose('data-rate',v=>{rate=+v;playNet()});
 const seen=new IntersectionObserver(list=>list.forEach(e=>{
