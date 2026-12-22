@@ -6,11 +6,12 @@
 <title>Aidyn Kassymov</title>
 <meta name="description" content="Aidyn Kassymov, mathematician. Ghent University; Institute of Mathematics and Mathematical Modeling, Almaty.">
 <style>
-:root{--bg:#fff;--ink:#1d2430;--muted:#5b6575;--line:#dde2e9;--accent:#0b5c8a}
-@media (prefers-color-scheme:dark){:root{--bg:#14181e;--ink:#e6e9ee;--muted:#a0a9b7;--line:#2e3641;--accent:#7cc0ea}}
+:root{--bg:#fff;--ink:#141c28;--head:#0f1d33;--muted:#4b5766;--panel:#eef3f6;--line:#c9d2db;--accent:#1f5fa8;--red:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#111a28;--ink:#cfd8e3;--head:#eaf0f7;--muted:#9aa6b6;--panel:#1a2536;--line:#2a374b;--accent:#7fb4f0;--red:#ff8a80}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;color:var(--head)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
 h1{font-size:36px;line-height:1.2;margin:24px 0 8px}
 h2{font-size:22px;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
 p{margin:0 0 12px}ul,ol{margin:0;padding-left:22px}li{margin-bottom:8px}
@@ -24,15 +25,37 @@ a{color:var(--accent)}
 .tabs a:hover{color:var(--accent)}
 .tabs a[aria-current]{color:var(--accent);border-color:var(--accent)}
 .panel section:first-child h2{border-top:0;padding-top:0;margin-top:28px}
+.banner{background:linear-gradient(120deg,#0f1d33,#27457a);color:#fff}
+.inner{max-width:720px;margin:0 auto;padding:44px 20px 40px}
+.banner h1{color:#fff;margin:0 0 10px;font-size:40px}
+.banner .role{color:#d3deec}
+.banner .lead{color:#f3dcc0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.4;margin:18px 0 0}
+.tabs{margin-top:12px}
+.topic{margin:0 0 36px}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+math[display=block]{margin:14px 0;padding:12px;background:var(--panel);font-size:19px;color:var(--head);overflow-x:auto}
+.papers{color:var(--muted);font-size:16px}
+.demo{margin:20px 0 0;padding:16px;border:1px solid var(--line);border-radius:6px}
+.demo canvas{display:block;width:100%;height:260px;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;padding:6px 14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+#replay{margin-left:auto}
+#simtext{min-height:1.6em;font-weight:600}
+figcaption{font-size:15px;color:var(--muted)}
+.pubs li:target{background:var(--panel);outline:6px solid var(--panel)}
+@media (max-width:480px){.banner h1{font-size:32px}math[display=block]{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<main>
-<header>
+<header class="banner"><div class="inner">
 <h1>Aidyn Kassymov</h1>
 <p class="role">Senior Researcher, Ghent University, Ghent, Belgium<br>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</p>
-</header>
+<p class="lead">Functional inequalities and partial differential equations, especially on Lie groups.</p>
+</div></header>
+<div class="wrap">
+<main>
+
 <nav class="tabs" aria-label="Menu">
 <a href="#home" data-tab="home">Home</a>
 <a href="#research" data-tab="research">Research interests</a>
@@ -76,12 +99,40 @@ a{color:var(--accent)}
 <div class="panel" data-panel="research">
 <section>
 <h2>Research interests</h2>
-<ul>
-<li>Functional inequalities: Hardy, Sobolev, Stein–Weiss and Lyapunov types</li>
-<li>Analysis on homogeneous, stratified and graded Lie groups</li>
-<li>Partial differential equations, including fractional equations</li>
-<li>Optimization theory for neural networks</li>
-</ul>
+<article class="topic">
+<h3>Functional inequalities on Lie groups</h3>
+<p>Hardy and Sobolev inequalities control the size of a function by the size of its derivatives; Stein–Weiss inequalities do the same job for fractional integrals. I study them on homogeneous Lie groups and metric measure spaces, where the geometry is no longer Euclidean. The classical Hardy inequality, for 1 &lt; <i>p</i> &lt; <i>n</i>, reads:</p>
+<math display="block"><mrow><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><mfrac><msup><mrow><mo>|</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><msup><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mi>p</mi></msup></mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mo>≤</mo><msup><mrow><mo>(</mo><mfrac><mi>p</mi><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mo>)</mo></mrow><mi>p</mi></msup><msub><mo>∫</mo><msup><mi>ℝ</mi><mi>n</mi></msup></msub><msup><mrow><mo>|</mo><mo>∇</mo><mi>f</mi><mo>|</mo></mrow><mi>p</mi></msup><mrow><mi>d</mi><mi>x</mi></mrow></mrow></math>
+<p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-7">[7]</a>, <a href="#pub-13">[13]</a>, <a href="#pub-14">[14]</a>, <a href="#pub-16">[16]</a></p>
+</article>
+<article class="topic">
+<h3>Blow-up and the Fujita exponent</h3>
+<p>In a nonlinear heat equation, diffusion spreads the solution out while the source term makes it grow. The Fujita exponent <math><msub><mi>p</mi><mi>F</mi></msub></math> decides which one wins:</p>
+<math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><mi>Δ</mi><mi>u</mi><mo>=</mo><msup><mi>u</mi><mi>p</mi></msup><mo>,</mo><mspace width="1.5em"/><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mi>n</mi></mfrac></mrow></math>
+<p>For 1 &lt; <i>p</i> ≤ <math><msub><mi>p</mi><mi>F</mi></msub></math> every positive solution becomes infinite in finite time. Above <math><msub><mi>p</mi><mi>F</mi></msub></math>, small initial data give solutions that exist forever. I study this threshold beyond the Euclidean case, for example for Hörmander vector fields and the Dunkl heat equation.</p>
+<p class="papers">Papers: <a href="#pub-2">[2]</a>, <a href="#pub-4">[4]</a>, <a href="#pub-18">[18]</a>, <a href="#pub-27">[27]</a>, <a href="#pub-31">[31]</a></p>
+<figure class="demo">
+<div class="ctrl"><span>Source term:</span><button type="button" data-p="2" aria-pressed="true"><i>u</i><sup>2</sup></button><button type="button" data-p="4" aria-pressed="false"><i>u</i><sup>4</sup></button><button type="button" id="replay">Replay</button></div>
+<canvas id="sim" role="img" aria-label="Simulation of the nonlinear heat equation: with source u squared the solution blows up, with source u to the fourth power it decays"></canvas>
+<p id="simtext" aria-live="polite"></p>
+<figcaption>Numerical solution in dimension <i>n</i> = 1, where <math><msub><mi>p</mi><mi>F</mi></msub></math> = 3. Both cases start from the same initial data (dashed).</figcaption>
+</figure>
+</article>
+<article class="topic">
+<h3>Entropy and logarithmic inequalities</h3>
+<p>Logarithmic Sobolev, Hardy–Rellich and Shannon inequalities bound the entropy of a function. They are connected with the uncertainty principle: a signal cannot be sharply localised in time and in frequency at once.</p>
+<p class="papers">Papers: <a href="#pub-3">[3]</a>, <a href="#pub-8">[8]</a>, <a href="#pub-11">[11]</a></p>
+</article>
+<article class="topic">
+<h3>Fractional differential equations</h3>
+<p>Fractional derivatives describe processes with memory and anomalous diffusion. One of my tools here is the Lyapunov-type inequality, which gives a necessary condition for a boundary value problem to have a nontrivial solution. In the classical case, if <i>u</i>″ + <i>q</i><i>u</i> = 0 has a nontrivial solution with <i>u</i>(<i>a</i>) = <i>u</i>(<i>b</i>) = 0, then</p>
+<math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><mrow><mi>d</mi><mi>x</mi></mrow><mo>&gt;</mo><mfrac><mn>4</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>
+<p class="papers">Papers: <a href="#pub-6">[6]</a>, <a href="#pub-12">[12]</a>, <a href="#pub-17">[17]</a>, <a href="#pub-21">[21]</a>, <a href="#pub-23">[23]</a></p>
+</article>
+<article class="topic">
+<h3>Optimization theory for neural networks</h3>
+<p>I am interested in when and how fast training algorithms converge. Functional inequalities enter naturally: for example, a logarithmic Sobolev inequality gives exponential convergence of Langevin dynamics, a continuous model of noisy gradient descent.</p>
+</article>
 </section>
 <section>
 <h2>Grants and awards</h2>
@@ -131,43 +182,43 @@ a{color:var(--accent)}
 <section>
 <h2>Publications</h2>
 <ol class="pubs">
-<li>Multiplicity results for subelliptic problems with Hardy potential on stratified Lie groups. <b>Opuscula Math.</b>, 46(5), 599–622, 2026. (with Y. Aikyn, M. Ruzhansky)</li>
-<li>Fujita exponent for the semilinear Dunkl heat equation. <b>Discrete and Continuous Dynamical Systems-S</b>, 2026. (with N. Tokmagambetov) <a href="https://doi.org/10.3934/dcdss.2026204">doi:10.3934/dcdss.2026204</a></li>
-<li>Logarithmic Hardy–Rellich inequalities on Lie groups. <b>Rev. Real Acad. Cienc. Exactas Fis. Nat. Ser. A-Mat.</b>, 2026. (with M. Chatzakou, M. Ruzhansky) <a href="https://doi.org/10.1007/s13398-026-01869-7">doi:10.1007/s13398-026-01869-7</a></li>
-<li>Fujita exponent for heat equation with Hörmander vector fields. <b>Ann. Mat. Pura Appl.</b>, 2026. (with M. Chatzakou, M. Ruzhansky) <a href="https://doi.org/10.1007/s10231-026-01683-3">doi:10.1007/s10231-026-01683-3</a></li>
-<li>The Stein–Weiss–Adams Inequality for Generalized Morrey Spaces on Homogeneous Lie Groups. <b>Journal of Mathematical Sciences (United States)</b>, 2025. (with G. Zaur)</li>
-<li>Lyapunov-type inequality and positive solutions for a nonlinear fractional boundary value problem. <b>Rend. Circ. Mat. Palermo, II. Ser</b>, 2024. (with B. Torebek) <a href="https://doi.org/10.1007/s12215-024-01124-1">doi:10.1007/s12215-024-01124-1</a></li>
-<li>Fractional Hardy type inequalities on homogeneous Lie groups in the case <i>Q</i> &lt; <i>sp</i>. <b>Illinois Journal of Mathematics</b>, 68(3), 415–431, 2024. (with M. Ruzhansky, D. Suragan)</li>
-<li>Logarithmic Sobolev-Type Inequalities on Lie Groups. <b>The Journal of Geometric Analysis</b>, 34(275), 2024. (with M. Chatzakou, M. Ruzhansky)</li>
-<li>On fractional inequalities on metric measure spaces with polar decomposition. <b>Forum Math.</b>. (with M. Ruzhansky, G. Zaur) <a href="https://doi.org/10.1515/forum-2024-0056">doi:10.1515/forum-2024-0056</a></li>
-<li>Functional inequalities on symmetric spaces of noncompact type and applications. <b>The Journal of Geometric Analysis</b>, 34(7), 1–41, 2024. (with V. Kumar, M. Ruzhansky)</li>
-<li>Anisotropic Shannon inequality. <b>Osaka J. Math.</b>, 61(1), 79–89, 2024. (with M. Chatzakou, M. Ruzhansky)</li>
-<li>Rayleigh-Faber-Krahn, Lyapunov and Hartmann-Wintner inequalities for fractional elliptic problems. <b>Mediterr. J. Math.</b>, 20(3), 119, 2023. (with B. Torebek, M. Ruzhansky)</li>
-<li>Stein-Weiss-Adams inequality on Morrey spaces. <b>Journal of Functional Analysis</b>, 285(11), 110152, 2023. (with M.A. Ragusa, M. Ruzhansky, D. Suragan)</li>
-<li>Hardy inequalities on metric measure spaces, III: the case <i>q</i> ≤ <i>p</i> ≤ 0 and applications. <b>Proceedings of the Royal Society A</b>, 479(2269), 20220307, 2023. (with M. Ruzhansky, D. Suragan)</li>
-<li>Anisotropic Fractional Gagliardo-Nirenberg, Weighted Caffarelli-Kohn-Nirenberg and Lyapunov-type Inequalities, and Applications to Riesz Potentials and p-sub-Laplacian Systems. <b>Potential Analysis</b>, 2022. (with M. Ruzhansky, D. Suragan) <a href="https://doi.org/10.1007/s11118-022-10029-6">doi:10.1007/s11118-022-10029-6</a></li>
-<li>Reverse Stein-Weiss, Hardy-Littlewood-Sobolev, Hardy, Sobolev and Caffarelli-Kohn-Nirenberg inequalities on homogeneous groups. <b>Forum Math.</b>, 2022. (with M. Ruzhansky, D. Suragan) <a href="https://doi.org/10.1515/forum-2021-0110">doi:10.1515/forum-2021-0110</a></li>
-<li>Multi-term time-fractional diffusion equation and system: mild solutions and critical exponents. <b>Publicationes Mathematicae Debrecen</b>, 295–321, 2022. (with N. Tokmagambetov, B. Torebek)</li>
-<li>Non-blow-up and blow-up results to heat equations with logarithmic nonlinearity on stratified groups. <b>Quaestiones Mathematicae</b>, 2022. (with A. Kashkynbayev, D. Suragan)</li>
-<li>Blow-up results for viscoelastic wave equations with damping terms on stratified groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 2022. (with A. Kashkynbayev, D. Suragan) <a href="https://doi.org/10.1007/s40840-022-01308-x">doi:10.1007/s40840-022-01308-x</a></li>
-<li>Reverse integral Hardy inequalities on metric measure spaces. <b>Ann. Acad. Sci. Fenn. Math.</b>, 2022. (with M. Ruzhansky, D. Suragan)</li>
-<li>Lyapunov, Hartman-Wintner and De La Vallée Poussin-type inequalities for fractional elliptic boundary value problems. <b>Complex Var. Elliptic Equ.</b>, 67(1), 246–258, 2022. (with M. Kirane, B. Torebek)</li>
-<li>Existence of solutions for p-sub-Laplacians with nonlinear sources on the Heisenberg group. <b>Complex Var. Elliptic Equ.</b>, 66(4), 614–625, 2021. (with D. Suragan)</li>
-<li>Lyapunov-type inequalities for a nonlinear fractional boundary value problem. <b>Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas</b>, 115(1), 1–10, 2021. (with B. Torebek)</li>
-<li>Sobolev, Hardy, Gagliardo–Nirenberg, and Caffarelli–Kohn–Nirenberg-type inequalities for some fractional derivatives. <b>Banach Journal of Mathematical Analysis</b>, 15(1), 1–24. (with M. Ruzhansky, N. Tokmagambetov, B. Torebek)</li>
-<li>Multiplicity of positive solutions for a nonlinear equation with a Hardy potential on the Heisenberg group. <b>Bulletin des Sciences Mathématiques</b>, 102916, 2020. (with D. Suragan)</li>
-<li>Fractional Hardy-Sobolev inequalities and existence results for fractional sub-Laplacians. <b>Journal of Mathematical Sciences</b>, 250(2), 337–350, 2020. (with D. Suragan)</li>
-<li>Fractional logarithmic inequalities and blow-up results with logarithmic nonlinearity on homogeneous groups. <b>Nonlinear Differential Equations and Applications NoDEA</b>, 27(1), 1–19, 2020. (with M. Ruzhansky, D. Suragan)</li>
-<li>Nonexistence Results for the Hyperbolic-Type Equations on Graded Lie Groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 43(6), 4223–4243, 2020. (with N. Tokmagambetov, B. Torebek)</li>
-<li>Lyapunov-type inequalities for the fractional p-sub-Laplacian. <b>Advances in Operator Theory</b>, 5, 435–452, 2020. (with D. Suragan)</li>
-<li>Some weak geometric inequalities for the Riesz potential. <b>Eurasian Mathematical Journal</b>, 11(3), 42–50.</li>
-<li>Blow-up of Solutions of Nonlinear Heat Equation with Hypoelliptic Operators on Graded Lie Groups. <b>Complex Anal. Oper. Theory</b>, 13(7), 3347–3357. (with B. Bekbolat, N. Tokmagambetov)</li>
-<li>Hardy-Littlewood-Sobolev and Stein-Weiss inequalities on homogeneous Lie groups. <b>Integral Transforms and Special Functions</b>, 30, 643–655, 2019. (with M. Ruzhansky, D. Suragan)</li>
-<li>Clarkson inequalities on <i>L<sup>p</sup></i>(<i>Ĝ</i>) space associated with compact Lie group. <b>Journal of Pseudo-Differential Operators and Applications</b>, 9(2), 443–450, 2018. (with M. Akhymbek, K. Tulenov)</li>
-<li>Isoperimetric Inequalities for the Cauchy-Dirichlet Heat Operator. <b>Filomat</b>, 32(3), 885–892, 2018. (with T. Kal’menov, D. Suragan)</li>
-<li>Isoperimetric Inequalities for the Heat Potential Operator. <b>Filomat</b>, 32(3), 903–910, 2018. (with T. Kal’menov, D. Suragan)</li>
-<li>Some spectral geometry inequalities for generalized heat potential operators. <b>Complex Anal. Oper. Theory</b>, 11(6), 1371–1385, 2017. (with D. Suragan)</li>
-<li>On Isoperimetric Inequalities for the Cauchy-Robin Heat Operator. <b>Mathematical Modelling of Natural Phenomena</b>, 12(3), 114–118, 2017. (with Sadybekov, D. Suragan)</li>
+<li id="pub-1">Multiplicity results for subelliptic problems with Hardy potential on stratified Lie groups. <b>Opuscula Math.</b>, 46(5), 599–622, 2026. (with Y. Aikyn, M. Ruzhansky)</li>
+<li id="pub-2">Fujita exponent for the semilinear Dunkl heat equation. <b>Discrete and Continuous Dynamical Systems-S</b>, 2026. (with N. Tokmagambetov) <a href="https://doi.org/10.3934/dcdss.2026204">doi:10.3934/dcdss.2026204</a></li>
+<li id="pub-3">Logarithmic Hardy–Rellich inequalities on Lie groups. <b>Rev. Real Acad. Cienc. Exactas Fis. Nat. Ser. A-Mat.</b>, 2026. (with M. Chatzakou, M. Ruzhansky) <a href="https://doi.org/10.1007/s13398-026-01869-7">doi:10.1007/s13398-026-01869-7</a></li>
+<li id="pub-4">Fujita exponent for heat equation with Hörmander vector fields. <b>Ann. Mat. Pura Appl.</b>, 2026. (with M. Chatzakou, M. Ruzhansky) <a href="https://doi.org/10.1007/s10231-026-01683-3">doi:10.1007/s10231-026-01683-3</a></li>
+<li id="pub-5">The Stein–Weiss–Adams Inequality for Generalized Morrey Spaces on Homogeneous Lie Groups. <b>Journal of Mathematical Sciences (United States)</b>, 2025. (with G. Zaur)</li>
+<li id="pub-6">Lyapunov-type inequality and positive solutions for a nonlinear fractional boundary value problem. <b>Rend. Circ. Mat. Palermo, II. Ser</b>, 2024. (with B. Torebek) <a href="https://doi.org/10.1007/s12215-024-01124-1">doi:10.1007/s12215-024-01124-1</a></li>
+<li id="pub-7">Fractional Hardy type inequalities on homogeneous Lie groups in the case <i>Q</i> &lt; <i>sp</i>. <b>Illinois Journal of Mathematics</b>, 68(3), 415–431, 2024. (with M. Ruzhansky, D. Suragan)</li>
+<li id="pub-8">Logarithmic Sobolev-Type Inequalities on Lie Groups. <b>The Journal of Geometric Analysis</b>, 34(275), 2024. (with M. Chatzakou, M. Ruzhansky)</li>
+<li id="pub-9">On fractional inequalities on metric measure spaces with polar decomposition. <b>Forum Math.</b>. (with M. Ruzhansky, G. Zaur) <a href="https://doi.org/10.1515/forum-2024-0056">doi:10.1515/forum-2024-0056</a></li>
+<li id="pub-10">Functional inequalities on symmetric spaces of noncompact type and applications. <b>The Journal of Geometric Analysis</b>, 34(7), 1–41, 2024. (with V. Kumar, M. Ruzhansky)</li>
+<li id="pub-11">Anisotropic Shannon inequality. <b>Osaka J. Math.</b>, 61(1), 79–89, 2024. (with M. Chatzakou, M. Ruzhansky)</li>
+<li id="pub-12">Rayleigh-Faber-Krahn, Lyapunov and Hartmann-Wintner inequalities for fractional elliptic problems. <b>Mediterr. J. Math.</b>, 20(3), 119, 2023. (with B. Torebek, M. Ruzhansky)</li>
+<li id="pub-13">Stein-Weiss-Adams inequality on Morrey spaces. <b>Journal of Functional Analysis</b>, 285(11), 110152, 2023. (with M.A. Ragusa, M. Ruzhansky, D. Suragan)</li>
+<li id="pub-14">Hardy inequalities on metric measure spaces, III: the case <i>q</i> ≤ <i>p</i> ≤ 0 and applications. <b>Proceedings of the Royal Society A</b>, 479(2269), 20220307, 2023. (with M. Ruzhansky, D. Suragan)</li>
+<li id="pub-15">Anisotropic Fractional Gagliardo-Nirenberg, Weighted Caffarelli-Kohn-Nirenberg and Lyapunov-type Inequalities, and Applications to Riesz Potentials and p-sub-Laplacian Systems. <b>Potential Analysis</b>, 2022. (with M. Ruzhansky, D. Suragan) <a href="https://doi.org/10.1007/s11118-022-10029-6">doi:10.1007/s11118-022-10029-6</a></li>
+<li id="pub-16">Reverse Stein-Weiss, Hardy-Littlewood-Sobolev, Hardy, Sobolev and Caffarelli-Kohn-Nirenberg inequalities on homogeneous groups. <b>Forum Math.</b>, 2022. (with M. Ruzhansky, D. Suragan) <a href="https://doi.org/10.1515/forum-2021-0110">doi:10.1515/forum-2021-0110</a></li>
+<li id="pub-17">Multi-term time-fractional diffusion equation and system: mild solutions and critical exponents. <b>Publicationes Mathematicae Debrecen</b>, 295–321, 2022. (with N. Tokmagambetov, B. Torebek)</li>
+<li id="pub-18">Non-blow-up and blow-up results to heat equations with logarithmic nonlinearity on stratified groups. <b>Quaestiones Mathematicae</b>, 2022. (with A. Kashkynbayev, D. Suragan)</li>
+<li id="pub-19">Blow-up results for viscoelastic wave equations with damping terms on stratified groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 2022. (with A. Kashkynbayev, D. Suragan) <a href="https://doi.org/10.1007/s40840-022-01308-x">doi:10.1007/s40840-022-01308-x</a></li>
+<li id="pub-20">Reverse integral Hardy inequalities on metric measure spaces. <b>Ann. Acad. Sci. Fenn. Math.</b>, 2022. (with M. Ruzhansky, D. Suragan)</li>
+<li id="pub-21">Lyapunov, Hartman-Wintner and De La Vallée Poussin-type inequalities for fractional elliptic boundary value problems. <b>Complex Var. Elliptic Equ.</b>, 67(1), 246–258, 2022. (with M. Kirane, B. Torebek)</li>
+<li id="pub-22">Existence of solutions for p-sub-Laplacians with nonlinear sources on the Heisenberg group. <b>Complex Var. Elliptic Equ.</b>, 66(4), 614–625, 2021. (with D. Suragan)</li>
+<li id="pub-23">Lyapunov-type inequalities for a nonlinear fractional boundary value problem. <b>Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas</b>, 115(1), 1–10, 2021. (with B. Torebek)</li>
+<li id="pub-24">Sobolev, Hardy, Gagliardo–Nirenberg, and Caffarelli–Kohn–Nirenberg-type inequalities for some fractional derivatives. <b>Banach Journal of Mathematical Analysis</b>, 15(1), 1–24. (with M. Ruzhansky, N. Tokmagambetov, B. Torebek)</li>
+<li id="pub-25">Multiplicity of positive solutions for a nonlinear equation with a Hardy potential on the Heisenberg group. <b>Bulletin des Sciences Mathématiques</b>, 102916, 2020. (with D. Suragan)</li>
+<li id="pub-26">Fractional Hardy-Sobolev inequalities and existence results for fractional sub-Laplacians. <b>Journal of Mathematical Sciences</b>, 250(2), 337–350, 2020. (with D. Suragan)</li>
+<li id="pub-27">Fractional logarithmic inequalities and blow-up results with logarithmic nonlinearity on homogeneous groups. <b>Nonlinear Differential Equations and Applications NoDEA</b>, 27(1), 1–19, 2020. (with M. Ruzhansky, D. Suragan)</li>
+<li id="pub-28">Nonexistence Results for the Hyperbolic-Type Equations on Graded Lie Groups. <b>Bull. Malays. Math. Sci. Soc.</b>, 43(6), 4223–4243, 2020. (with N. Tokmagambetov, B. Torebek)</li>
+<li id="pub-29">Lyapunov-type inequalities for the fractional p-sub-Laplacian. <b>Advances in Operator Theory</b>, 5, 435–452, 2020. (with D. Suragan)</li>
+<li id="pub-30">Some weak geometric inequalities for the Riesz potential. <b>Eurasian Mathematical Journal</b>, 11(3), 42–50.</li>
+<li id="pub-31">Blow-up of Solutions of Nonlinear Heat Equation with Hypoelliptic Operators on Graded Lie Groups. <b>Complex Anal. Oper. Theory</b>, 13(7), 3347–3357. (with B. Bekbolat, N. Tokmagambetov)</li>
+<li id="pub-32">Hardy-Littlewood-Sobolev and Stein-Weiss inequalities on homogeneous Lie groups. <b>Integral Transforms and Special Functions</b>, 30, 643–655, 2019. (with M. Ruzhansky, D. Suragan)</li>
+<li id="pub-33">Clarkson inequalities on <i>L<sup>p</sup></i>(<i>Ĝ</i>) space associated with compact Lie group. <b>Journal of Pseudo-Differential Operators and Applications</b>, 9(2), 443–450, 2018. (with M. Akhymbek, K. Tulenov)</li>
+<li id="pub-34">Isoperimetric Inequalities for the Cauchy-Dirichlet Heat Operator. <b>Filomat</b>, 32(3), 885–892, 2018. (with T. Kal’menov, D. Suragan)</li>
+<li id="pub-35">Isoperimetric Inequalities for the Heat Potential Operator. <b>Filomat</b>, 32(3), 903–910, 2018. (with T. Kal’menov, D. Suragan)</li>
+<li id="pub-36">Some spectral geometry inequalities for generalized heat potential operators. <b>Complex Anal. Oper. Theory</b>, 11(6), 1371–1385, 2017. (with D. Suragan)</li>
+<li id="pub-37">On Isoperimetric Inequalities for the Cauchy-Robin Heat Operator. <b>Mathematical Modelling of Natural Phenomena</b>, 12(3), 114–118, 2017. (with Sadybekov, D. Suragan)</li>
 </ol>
 </section>
 <section>
@@ -178,16 +229,64 @@ a{color:var(--accent)}
 </main>
 </div>
 <script>
+const root=document.documentElement;
 const tabs=document.querySelectorAll('[data-tab]'),panels=document.querySelectorAll('[data-panel]');
 const name=document.querySelector('h1').textContent;
 function show(){
   // Older links such as #en-publications keep working
-  const t=location.hash.slice(1).split('-').pop();
+  const id=location.hash.slice(1),paper=/^pub-\d+$/.test(id)&&document.getElementById(id);
+  const t=paper?'publications':id.split('-').pop();
   const current=[...tabs].find(a=>a.dataset.tab===t)||tabs[0];
   tabs.forEach(a=>a===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   panels.forEach(p=>p.hidden=p.dataset.panel!==current.dataset.tab);
   document.title=current===tabs[0]?name:current.textContent+' | '+name;
+  if(paper)paper.scrollIntoView({block:'center'});
+  if(current.dataset.tab==='research')play();else cancelAnimationFrame(timer);
 }
+
+// Demo: u_t = u_xx + u^p on [-20,20], explicit finite differences
+const canvas=document.getElementById('sim'),text=document.getElementById('simtext'),powers=document.querySelectorAll('[data-p]');
+const N=401,dx=40/(N-1),dt=0.004,T=20,TOP=3;
+let power=2,timer=0,last=null;
+function solve(p){
+  let u=Float64Array.from({length:N},(_,i)=>0.8*Math.exp(-((i*dx-20)**2)/2)),v=new Float64Array(N);
+  const frames=[u.slice()];
+  for(let k=1;k*dt<=T;k++){
+    let max=0;
+    for(let i=1;i<N-1;i++){v[i]=u[i]+dt*((u[i-1]-2*u[i]+u[i+1])/(dx*dx)+u[i]**p);if(v[i]>max)max=v[i]}
+    [u,v]=[v,u];
+    if(max>50){frames.push(u.slice());return{frames,blow:k*dt}}
+    if(k%10===0)frames.push(u.slice());
+  }
+  return{frames,blow:0};
+}
+const runs={2:solve(2),4:solve(4)};
+function draw(u){
+  last=u;
+  const w=canvas.clientWidth,H=canvas.clientHeight,s=devicePixelRatio||1,c=canvas.getContext('2d'),css=getComputedStyle(root);
+  if(!w)return;
+  canvas.width=w*s;canvas.height=H*s;c.scale(s,s);
+  const y=z=>H-8-(H-16)*z/TOP,col=n=>css.getPropertyValue(n);
+  c.strokeStyle=col('--line');c.beginPath();c.moveTo(0,y(0));c.lineTo(w,y(0));c.stroke();
+  const line=(a,color,width,dash)=>{c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();for(let i=100;i<=300;i++)c.lineTo((i-100)/200*w,Math.max(-20,y(a[i])));c.stroke()};
+  line(runs[power].frames[0],col('--muted'),1.5,[5,5]);
+  line(u,col(power===2?'--red':'--accent'),3,[]);
+}
+function play(){
+  cancelAnimationFrame(timer);
+  const {frames,blow}=runs[power];
+  const end=()=>text.textContent=blow?'Blow-up at t ≈ '+blow.toFixed(1)+': the source wins.':'No blow-up: diffusion wins and the solution decays.';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(frames[frames.length-1]);end();return}
+  const start=performance.now();
+  (function step(now){
+    const k=Math.min(frames.length-1,Math.max(0,Math.floor((now-start)/16)));
+    draw(frames[k]);
+    if(k<frames.length-1){text.textContent='t = '+(k*10*dt).toFixed(1);timer=requestAnimationFrame(step)}else end();
+  })(start);
+}
+powers.forEach(b=>b.onclick=()=>{power=+b.dataset.p;powers.forEach(x=>x.setAttribute('aria-pressed',x===b));play()});
+document.getElementById('replay').onclick=play;
+addEventListener('resize',()=>last&&draw(last));
 addEventListener('hashchange',show);
 show();
 </script>
