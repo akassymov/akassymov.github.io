@@ -23,6 +23,11 @@ a{color:var(--accent)}
 .tl{list-style:none;padding:0}.tl li{display:grid;grid-template-columns:110px 1fr;gap:12px}.yr{color:var(--muted)}
 .pubs{font-size:16px;padding-left:34px}.pubs li{overflow-wrap:anywhere}
 @media (max-width:480px){.tl li{grid-template-columns:1fr;gap:0}}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabs a{padding:10px 0;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--accent)}
+.tabs a[aria-current]{color:var(--accent);border-color:var(--accent)}
+.panel section:first-child h2{border-top:0;padding-top:0;margin-top:28px}
 </style>
 </head>
 <body>
@@ -37,14 +42,13 @@ a{color:var(--accent)}
 <h1 class="kk" lang="kk">Айдын Қасымов</h1><h1 class="en" lang="en">Aidyn Kassymov</h1>
 <p class="role kk" lang="kk">Аға ғылыми қызметкер, Гент университеті, Гент, Бельгия<br>Бас ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</p><p class="role en" lang="en">Senior Researcher, Ghent University, Ghent, Belgium<br>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</p>
 </header>
-<section>
-<h2 class="kk" lang="kk">Ғылыми қызығушылықтар</h2><h2 class="en" lang="en">Research interests</h2>
-<ul>
-<li><span class="kk" lang="kk">Функционалдық теңсіздіктер: Харди, Соболев, Штейн–Вейс, Ляпунов типті</span><span class="en" lang="en">Functional inequalities: Hardy, Sobolev, Stein–Weiss and Lyapunov types</span></li>
-<li><span class="kk" lang="kk">Біртекті, стратификацияланған және градуирленген Ли топтарындағы талдау</span><span class="en" lang="en">Analysis on homogeneous, stratified and graded Lie groups</span></li>
-<li><span class="kk" lang="kk">Дербес туындылы дифференциалдық теңдеулер, соның ішінде бөлшек ретті теңдеулер</span><span class="en" lang="en">Partial differential equations, including fractional equations</span></li>
-</ul>
-</section>
+<nav class="tabs" aria-label="Мәзір / Menu">
+<a href="#kk-home" data-tab="home"><span class="kk" lang="kk">Басты бет</span><span class="en" lang="en">Home</span></a>
+<a href="#kk-research" data-tab="research"><span class="kk" lang="kk">Ғылыми қызығушылықтар</span><span class="en" lang="en">Research interests</span></a>
+<a href="#kk-teaching" data-tab="teaching"><span class="kk" lang="kk">Оқытушылық қызмет</span><span class="en" lang="en">Teaching</span></a>
+<a href="#kk-publications" data-tab="publications"><span class="kk" lang="kk">Жарияланымдар</span><span class="en" lang="en">Publications</span></a>
+</nav>
+<div class="panel" data-panel="home">
 <section>
 <h2 class="kk" lang="kk">Қызметі</h2><h2 class="en" lang="en">Positions</h2>
 <ul class="tl">
@@ -68,6 +72,70 @@ a{color:var(--accent)}
 <li><span class="yr">2009–2011</span><div><span class="kk" lang="kk">О. Жәутіков атындағы республикалық мамандандырылған физика-математика мектеп-интернаты, Алматы</span><span class="en" lang="en">Republican Specialised Physics and Mathematics Boarding School named after O. Zhautykov, Almaty, Kazakhstan</span></div></li>
 </ul>
 </section>
+<section>
+<h2 class="kk" lang="kk">Тілдер</h2><h2 class="en" lang="en">Languages</h2>
+<p class="kk" lang="kk">Қазақ (ана тілі), орыс (ана тілі), ағылшын (еркін)</p><p class="en" lang="en">Kazakh (native), Russian (native), English (fluent)</p>
+</section>
+<section>
+<h2 class="kk" lang="kk">Байланыс</h2><h2 class="en" lang="en">Contact</h2>
+<p>Department of Mathematics: Analysis, Logic and Discrete Mathematics<br>Krijgslaan 281, Building S8, Ghent, Belgium</p>
+<p>Email: <a href="mailto:aidyn.kassymov@ugent.be">aidyn.kassymov@ugent.be</a>, <a href="mailto:kassymov@math.kz">kassymov@math.kz</a><br>GitHub: <a href="https://github.com/akassymov">akassymov</a></p>
+</section>
+</div>
+<div class="panel" data-panel="research">
+<section>
+<h2 class="kk" lang="kk">Ғылыми қызығушылықтар</h2><h2 class="en" lang="en">Research interests</h2>
+<ul>
+<li><span class="kk" lang="kk">Функционалдық теңсіздіктер: Харди, Соболев, Штейн–Вейс, Ляпунов типті</span><span class="en" lang="en">Functional inequalities: Hardy, Sobolev, Stein–Weiss and Lyapunov types</span></li>
+<li><span class="kk" lang="kk">Біртекті, стратификацияланған және градуирленген Ли топтарындағы талдау</span><span class="en" lang="en">Analysis on homogeneous, stratified and graded Lie groups</span></li>
+<li><span class="kk" lang="kk">Дербес туындылы дифференциалдық теңдеулер, соның ішінде бөлшек ретті теңдеулер</span><span class="en" lang="en">Partial differential equations, including fractional equations</span></li>
+</ul>
+</section>
+<section>
+<h2 class="kk" lang="kk">Гранттар мен марапаттар</h2><h2 class="en" lang="en">Grants and awards</h2>
+<ul class="tl">
+<li><span class="yr">2024–2026</span><div><span class="kk" lang="kk">Аға ғалымдарға арналған грант №AP23484106, «Fractional functional inequalities on metric measure spaces», жоба жетекшісі</span><span class="en" lang="en">Grant for senior scientists №AP23484106, “Fractional functional inequalities on metric measure spaces”, project supervisor</span></div></li>
+<li><span class="yr">2024</span><div><span class="kk" lang="kk">«Үздік ғылыми қызметкер – 2024» сыйлығы, ҚР Ғылым және жоғары білім министрлігі</span><span class="en" lang="en">“Best Scientists Award–2024”, Ministry of Science and Higher Education of the Republic of Kazakhstan</span></div></li>
+<li><span class="yr">2022–2024</span><div><span class="kk" lang="kk">Жас ғалымдарға арналған грант №AP13067894, «On a Lyapunov type inequality», жоба жетекшісі</span><span class="en" lang="en">Grant for young scientists №AP13067894, “On a Lyapunov type inequality”, project supervisor</span></div></li>
+<li><span class="yr">2019</span><div><span class="kk" lang="kk">Талантты жас ғалымдарға арналған мемлекеттік ғылыми стипендия</span><span class="en" lang="en">State scientific scholarship for talented young scientists</span></div></li>
+<li><span class="yr">2013</span><div><span class="kk" lang="kk">Студенттердің республикалық математикалық олимпиадасы, 1-орын, әл-Фараби атындағы ҚазҰУ</span><span class="en" lang="en">1st place, Republican student mathematical olympiad, Al-Farabi KazNU</span></div></li>
+</ul>
+</section>
+<section>
+<h2 class="kk" lang="kk">Ғылыми сапарлар</h2><h2 class="en" lang="en">Research visits and invited talks</h2>
+<ul class="tl">
+<li><span class="yr">2024</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Гент университеті, 16 шілде – 24 тамыз</span><span class="en" lang="en">Invited Research Visitor, Ghent University, 16 July – 24 August</span></div></li>
+<li><span class="yr">2023</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Queen Mary University of London, 8–12 қаңтар</span><span class="en" lang="en">Invited Researcher, Queen Mary University of London, 8–12 January</span></div></li>
+<li><span class="yr">2022</span><div><span class="kk" lang="kk">Шақырылған баяндамашы, «Noncommutative Analysis and PDEs» семинары, Лондон математикалық қоғамы, 29–30 қараша</span><span class="en" lang="en">Invited Speaker, workshop “Noncommutative Analysis and PDEs”, London Mathematical Society, 29–30 November</span></div></li>
+<li><span class="yr">2021</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Назарбаев Университеті, Астана</span><span class="en" lang="en">Invited Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
+<li><span class="yr">2019</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Назарбаев Университеті, Астана</span><span class="en" lang="en">Invited Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
+<li><span class="yr">2016</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Imperial College London</span><span class="en" lang="en">Invited Researcher, Imperial College London</span></div></li>
+</ul>
+</section>
+</div>
+<div class="panel" data-panel="teaching">
+<section>
+<h2 class="kk" lang="kk">Оқытушылық қызмет</h2><h2 class="en" lang="en">Teaching</h2>
+<ul>
+<li><span class="kk" lang="kk">Дербес туындылы дифференциалдық теңдеулер, дәріскер, Гент университеті, 2026 жылғы күз</span><span class="en" lang="en">Partial Differential Equations, Lecturer, Ghent University, Autumn 2026</span></li>
+</ul>
+</section>
+<section>
+<h2 class="kk" lang="kk">PhD докторанттары</h2><h2 class="en" lang="en">PhD students</h2>
+<ul>
+<li><span class="kk" lang="kk">Gulnur Zaur, 2023 жылдан бері (Prof. Michael Ruzhansky-мен бірлескен жетекшілік)</span><span class="en" lang="en">Gulnur Zaur, 2023–present (co-supervised with Prof. Michael Ruzhansky)</span></li>
+</ul>
+</section>
+<section>
+<h2 class="kk" lang="kk">PhD диссертацияларының сарапшысы</h2><h2 class="en" lang="en">PhD examiner</h2>
+<ul>
+<li><span class="kk" lang="kk">Bakhytzhan Ozbekbay, әл-Фараби атындағы ҚазҰУ, 2026</span><span class="en" lang="en">Bakhytzhan Ozbekbay, Al-Farabi Kazakh National University, 2026</span></li>
+<li><span class="kk" lang="kk">Nurlan Yerkinbayev, әл-Фараби атындағы ҚазҰУ, 2026</span><span class="en" lang="en">Nurlan Yerkinbayev, Al-Farabi Kazakh National University, 2026</span></li>
+<li><span class="kk" lang="kk">Aigerim Kalidolday, Еуразия ұлттық университеті, 2025</span><span class="en" lang="en">Aigerim Kalidolday, Eurasian National University, 2025</span></li>
+</ul>
+</section>
+</div>
+<div class="panel" data-panel="publications">
 <section>
 <h2 class="kk" lang="kk">Жарияланымдар</h2><h2 class="en" lang="en">Publications</h2>
 <ol class="pubs">
@@ -111,70 +179,35 @@ a{color:var(--accent)}
 </ol>
 </section>
 <section>
-<h2 class="kk" lang="kk">Оқытушылық қызмет</h2><h2 class="en" lang="en">Teaching</h2>
-<ul>
-<li><span class="kk" lang="kk">Дербес туындылы дифференциалдық теңдеулер, дәріскер, Гент университеті, 2026 жылғы күз</span><span class="en" lang="en">Partial Differential Equations, Lecturer, Ghent University, Autumn 2026</span></li>
-</ul>
-</section>
-<section>
-<h2 class="kk" lang="kk">PhD докторанттары</h2><h2 class="en" lang="en">PhD students</h2>
-<ul>
-<li><span class="kk" lang="kk">Gulnur Zaur, 2023 жылдан бері (Prof. Michael Ruzhansky-мен бірлескен жетекшілік)</span><span class="en" lang="en">Gulnur Zaur, 2023–present (co-supervised with Prof. Michael Ruzhansky)</span></li>
-</ul>
-</section>
-<section>
-<h2 class="kk" lang="kk">PhD диссертацияларының сарапшысы</h2><h2 class="en" lang="en">PhD examiner</h2>
-<ul>
-<li><span class="kk" lang="kk">Bakhytzhan Ozbekbay, әл-Фараби атындағы ҚазҰУ, 2026</span><span class="en" lang="en">Bakhytzhan Ozbekbay, Al-Farabi Kazakh National University, 2026</span></li>
-<li><span class="kk" lang="kk">Nurlan Yerkinbayev, әл-Фараби атындағы ҚазҰУ, 2026</span><span class="en" lang="en">Nurlan Yerkinbayev, Al-Farabi Kazakh National University, 2026</span></li>
-<li><span class="kk" lang="kk">Aigerim Kalidolday, Еуразия ұлттық университеті, 2025</span><span class="en" lang="en">Aigerim Kalidolday, Eurasian National University, 2025</span></li>
-</ul>
-</section>
-<section>
-<h2 class="kk" lang="kk">Гранттар мен марапаттар</h2><h2 class="en" lang="en">Grants and awards</h2>
-<ul class="tl">
-<li><span class="yr">2024–2026</span><div><span class="kk" lang="kk">Аға ғалымдарға арналған грант №AP23484106, «Fractional functional inequalities on metric measure spaces», жоба жетекшісі</span><span class="en" lang="en">Grant for senior scientists №AP23484106, “Fractional functional inequalities on metric measure spaces”, project supervisor</span></div></li>
-<li><span class="yr">2024</span><div><span class="kk" lang="kk">«Үздік ғылыми қызметкер – 2024» сыйлығы, ҚР Ғылым және жоғары білім министрлігі</span><span class="en" lang="en">“Best Scientists Award–2024”, Ministry of Science and Higher Education of the Republic of Kazakhstan</span></div></li>
-<li><span class="yr">2022–2024</span><div><span class="kk" lang="kk">Жас ғалымдарға арналған грант №AP13067894, «On a Lyapunov type inequality», жоба жетекшісі</span><span class="en" lang="en">Grant for young scientists №AP13067894, “On a Lyapunov type inequality”, project supervisor</span></div></li>
-<li><span class="yr">2019</span><div><span class="kk" lang="kk">Талантты жас ғалымдарға арналған мемлекеттік ғылыми стипендия</span><span class="en" lang="en">State scientific scholarship for talented young scientists</span></div></li>
-<li><span class="yr">2013</span><div><span class="kk" lang="kk">Студенттердің республикалық математикалық олимпиадасы, 1-орын, әл-Фараби атындағы ҚазҰУ</span><span class="en" lang="en">1st place, Republican student mathematical olympiad, Al-Farabi KazNU</span></div></li>
-</ul>
-</section>
-<section>
-<h2 class="kk" lang="kk">Ғылыми сапарлар</h2><h2 class="en" lang="en">Research visits and invited talks</h2>
-<ul class="tl">
-<li><span class="yr">2024</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Гент университеті, 16 шілде – 24 тамыз</span><span class="en" lang="en">Invited Research Visitor, Ghent University, 16 July – 24 August</span></div></li>
-<li><span class="yr">2023</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Queen Mary University of London, 8–12 қаңтар</span><span class="en" lang="en">Invited Researcher, Queen Mary University of London, 8–12 January</span></div></li>
-<li><span class="yr">2022</span><div><span class="kk" lang="kk">Шақырылған баяндамашы, «Noncommutative Analysis and PDEs» семинары, Лондон математикалық қоғамы, 29–30 қараша</span><span class="en" lang="en">Invited Speaker, workshop “Noncommutative Analysis and PDEs”, London Mathematical Society, 29–30 November</span></div></li>
-<li><span class="yr">2021</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Назарбаев Университеті, Астана</span><span class="en" lang="en">Invited Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
-<li><span class="yr">2019</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Назарбаев Университеті, Астана</span><span class="en" lang="en">Invited Researcher, Nazarbayev University, Astana, Kazakhstan</span></div></li>
-<li><span class="yr">2016</span><div><span class="kk" lang="kk">Шақырылған зерттеуші, Imperial College London</span><span class="en" lang="en">Invited Researcher, Imperial College London</span></div></li>
-</ul>
-</section>
-<section>
 <h2 class="kk" lang="kk">Хирш индексі</h2><h2 class="en" lang="en">H-index</h2>
 <p class="kk" lang="kk">Web of Science: 8, Scopus: 8 (04.08.2026 жағдай бойынша)</p><p class="en" lang="en">Web of Science: 8, Scopus: 8 (as of 04.08.2026)</p>
 </section>
-<section>
-<h2 class="kk" lang="kk">Тілдер</h2><h2 class="en" lang="en">Languages</h2>
-<p class="kk" lang="kk">Қазақ (ана тілі), орыс (ана тілі), ағылшын (еркін)</p><p class="en" lang="en">Kazakh (native), Russian (native), English (fluent)</p>
-</section>
-<section>
-<h2 class="kk" lang="kk">Байланыс</h2><h2 class="en" lang="en">Contact</h2>
-<p>Department of Mathematics: Analysis, Logic and Discrete Mathematics<br>Krijgslaan 281, Building S8, Ghent, Belgium</p>
-<p>Email: <a href="mailto:aidyn.kassymov@ugent.be">aidyn.kassymov@ugent.be</a>, <a href="mailto:kassymov@math.kz">kassymov@math.kz</a><br>GitHub: <a href="https://github.com/akassymov">akassymov</a></p>
-</section>
+</div>
 </main>
 </div>
 <script>
+// Адрес: #язык-вкладка, например #en-publications
 const root=document.documentElement,buttons=document.querySelectorAll('[data-set]');
-function setLang(l){
-  root.dataset.lang=root.lang=l;
-  document.title=document.querySelector('h1.'+l).textContent;
-  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+const tabs=document.querySelectorAll('[data-tab]'),panels=document.querySelectorAll('[data-panel]');
+const names=[...tabs].map(a=>a.dataset.tab);
+let lang='kk',tab='home';
+function show(){
+  const [l,t]=location.hash.slice(1).split('-');
+  lang=l==='en'?'en':'kk';
+  tab=names.includes(t)?t:'home';
+  root.dataset.lang=root.lang=lang;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===lang));
+  tabs.forEach(a=>{
+    a.href='#'+lang+'-'+a.dataset.tab;
+    a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  });
+  panels.forEach(p=>p.hidden=p.dataset.panel!==tab);
+  const name=document.querySelector('h1.'+lang).textContent;
+  document.title=tab==='home'?name:document.querySelector('[data-tab='+tab+'] .'+lang).textContent+' | '+name;
 }
-buttons.forEach(b=>b.onclick=()=>{setLang(b.dataset.set);history.replaceState(null,'','#'+b.dataset.set)});
-setLang(location.hash==='#en'?'en':'kk');
+buttons.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.set+'-'+tab);show()});
+addEventListener('hashchange',show);
+show();
 </script>
 </body>
 </html>
