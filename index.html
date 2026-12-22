@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="kk" data-lang="kk">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Айдын Қасымов</title>
+<title>Aidyn Kassymov</title>
 <meta name="description" content="Aidyn Kassymov, mathematician. Ghent University; Institute of Mathematics and Mathematical Modeling, Almaty.">
 <style>
 :root{--bg:#fff;--ink:#1d2430;--muted:#5b6575;--line:#dde2e9;--accent:#0b5c8a}
@@ -34,8 +34,8 @@ a{color:var(--accent)}
 <!-- class="kk" - казахский текст, class="en" - английский. При правке меняйте оба. -->
 <div class="wrap">
 <nav class="langs" aria-label="Тіл / Language">
-<button type="button" data-set="kk" lang="kk">Қазақша</button>
 <button type="button" data-set="en" lang="en">English</button>
+<button type="button" data-set="kk" lang="kk">Қазақша</button>
 </nav>
 <main>
 <header>
@@ -43,10 +43,10 @@ a{color:var(--accent)}
 <p class="role kk" lang="kk">Аға ғылыми қызметкер, Гент университеті, Гент, Бельгия<br>Бас ғылыми қызметкер, Математика және математикалық модельдеу институты, Алматы</p><p class="role en" lang="en">Senior Researcher, Ghent University, Ghent, Belgium<br>Chief Researcher, Institute of Mathematics and Mathematical Modeling, Almaty, Kazakhstan</p>
 </header>
 <nav class="tabs" aria-label="Мәзір / Menu">
-<a href="#kk-home" data-tab="home"><span class="kk" lang="kk">Басты бет</span><span class="en" lang="en">Home</span></a>
-<a href="#kk-research" data-tab="research"><span class="kk" lang="kk">Ғылыми қызығушылықтар</span><span class="en" lang="en">Research interests</span></a>
-<a href="#kk-teaching" data-tab="teaching"><span class="kk" lang="kk">Оқытушылық қызмет</span><span class="en" lang="en">Teaching</span></a>
-<a href="#kk-publications" data-tab="publications"><span class="kk" lang="kk">Жарияланымдар</span><span class="en" lang="en">Publications</span></a>
+<a href="#en-home" data-tab="home"><span class="kk" lang="kk">Басты бет</span><span class="en" lang="en">Home</span></a>
+<a href="#en-research" data-tab="research"><span class="kk" lang="kk">Ғылыми қызығушылықтар</span><span class="en" lang="en">Research interests</span></a>
+<a href="#en-teaching" data-tab="teaching"><span class="kk" lang="kk">Оқытушылық қызмет</span><span class="en" lang="en">Teaching</span></a>
+<a href="#en-publications" data-tab="publications"><span class="kk" lang="kk">Жарияланымдар</span><span class="en" lang="en">Publications</span></a>
 </nav>
 <div class="panel" data-panel="home">
 <section>
@@ -190,10 +190,10 @@ a{color:var(--accent)}
 const root=document.documentElement,buttons=document.querySelectorAll('[data-set]');
 const tabs=document.querySelectorAll('[data-tab]'),panels=document.querySelectorAll('[data-panel]');
 const names=[...tabs].map(a=>a.dataset.tab);
-let lang='kk',tab='home';
+let lang='en',tab='home';
 function show(){
   const [l,t]=location.hash.slice(1).split('-');
-  lang=l==='en'?'en':'kk';
+  lang=l==='kk'?'kk':'en';
   tab=names.includes(t)?t:'home';
   root.dataset.lang=root.lang=lang;
   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===lang));
